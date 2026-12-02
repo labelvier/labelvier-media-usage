@@ -5,6 +5,7 @@ namespace LabelvierMediaUsage\Admin;
 use LabelvierMediaUsage\Category;
 use LabelvierMediaUsage\DeleteQueue;
 use LabelvierMediaUsage\Deleter;
+use LabelvierMediaUsage\Network;
 use LabelvierMediaUsage\FileRepository;
 use LabelvierMediaUsage\ScanState;
 use LabelvierMediaUsage\Scheduler;
@@ -189,6 +190,13 @@ class Page {
 
 		if (!current_user_can(self::CAP)) {
 			return;
+		}
+
+		$deleting = (isset($_GET['lvmu_action']) && in_array($_GET['lvmu_action'], ['delete', 'cancel_job', 'dismiss_job', 'resume_job'], true))
+			|| (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST' && in_array('lvmu_delete', [$_POST['action'] ?? '', $_POST['action2'] ?? ''], true));
+		if ($deleting && !Network::can_delete()) {
+			// On a network only super admins delete files and manage delete jobs.
+			wp_die(esc_html__('You are not allowed to delete files.', 'labelvier-media-usage'), 403);
 		}
 
 		// Single delete.
@@ -493,8 +501,11 @@ class Page {
 
 		self::render_result_notice();
 		echo '<div id="lvmu-jobs" class="lvmu-jobs">' . self::jobs_html() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
-		$blocked = Deleter::disabled_reason();
-		if ($blocked !== '') {
+		$can_delete = Network::can_delete();
+		$blocked    = Deleter::disabled_reason();
+		if (!$can_delete) {
+			echo '<div class="notice notice-info inline lvmu-delete-readonly"><p>' . esc_html__('You can view this overview. Deleting files is done by the network administrator.', 'labelvier-media-usage') . '</p></div>';
+		} elseif ($blocked !== '') {
 			echo '<div class="notice notice-warning inline lvmu-delete-disabled"><p>' . esc_html($blocked) . '</p></div>';
 		}
 		self::render_status($state, $summary);
@@ -515,12 +526,16 @@ class Page {
 		}
 		self::render_filters($filters, $table);
 
-		echo '<form method="post" id="lvmu-bulk-form" action="' . esc_url(self::url()) . '">';
-		foreach (self::filter_args($filters) as $k => $v) {
-			echo '<input type="hidden" name="' . esc_attr($k) . '" value="' . esc_attr((string) $v) . '">';
+		if ($can_delete) {
+			echo '<form method="post" id="lvmu-bulk-form" action="' . esc_url(self::url()) . '">';
+			foreach (self::filter_args($filters) as $k => $v) {
+				echo '<input type="hidden" name="' . esc_attr($k) . '" value="' . esc_attr((string) $v) . '">';
+			}
+			$table->display();
+			echo '</form>';
+		} else {
+			$table->display();
 		}
-		$table->display();
-		echo '</form>';
 		echo '</div>';
 		echo '</div>';
 	}
@@ -601,7 +616,10 @@ class Page {
 			$size = size_format((int) $job['total_size']);
 			/* translators: 1: number of files, 2: total size */
 			$what = sprintf(_n('%1$s file (%2$s)', '%1$s files (%2$s)', (int) $job['count'], 'labelvier-media-usage'), $fmt($job['count']), $size);
-			$link = static fn(string $action, string $label) => '<a href="' . esc_url(wp_nonce_url(self::url(['lvmu_action' => $action, 'job' => $id]), 'lvmu_job_' . $id)) . '">' . esc_html($label) . '</a>';
+			// Users who cannot delete see the jobs without Cancel, Resume and Dismiss links.
+			$link = static fn(string $action, string $label) => Network::can_delete()
+				? '<a href="' . esc_url(wp_nonce_url(self::url(['lvmu_action' => $action, 'job' => $id]), 'lvmu_job_' . $id)) . '">' . esc_html($label) . '</a>'
+				: '';
 
 			if (DeleteQueue::is_waiting($job)) {
 				/* translators: 1: files and size, 2: relative time, 3: user name */
@@ -621,7 +639,7 @@ class Page {
 			} elseif ($job['status'] === 'running' && DeleteQueue::is_stale($job)) {
 				/* translators: 1: files and size, 2: files done, 3: total files */
 				$text = sprintf(__('Stalled — will resume automatically within a few minutes: deleting %1$s, %2$s of %3$s done', 'labelvier-media-usage'), $what, $fmt($job['processed']), $fmt($job['count']));
-				$out .= '<div class="notice notice-warning inline lvmu-job"><p><span class="dashicons dashicons-warning" aria-hidden="true"></span><span>' . esc_html($text) . '</span><span class="lvmu-job__actions">' . $link('resume_job', __('Resume now', 'labelvier-media-usage')) . ' | ' . $link('cancel_job', __('Cancel', 'labelvier-media-usage')) . '</span></p></div>';
+				$out .= '<div class="notice notice-warning inline lvmu-job"><p><span class="dashicons dashicons-warning" aria-hidden="true"></span><span>' . esc_html($text) . '</span><span class="lvmu-job__actions">' . $link('resume_job', __('Resume now', 'labelvier-media-usage')) . (Network::can_delete() ? ' | ' : '') . $link('cancel_job', __('Cancel', 'labelvier-media-usage')) . '</span></p></div>';
 			} elseif ($job['status'] === 'running') {
 				/* translators: 1: files and size, 2: files done, 3: total files */
 				$text = sprintf(__('Deleting %1$s: %2$s of %3$s done', 'labelvier-media-usage'), $what, $fmt($job['processed']), $fmt($job['count']));
@@ -768,6 +786,11 @@ class Page {
 			// The fixed allowance for WordPress and the theme counts as system.
 			__('Plugins and system', 'labelvier-media-usage') => (int) $size['plugins'] + (int) $size['base'],
 		];
+		$shared = !empty($size['shared']);
+		if ($shared) {
+			// Subsite of a network: plugins and system are shared and counted on the main site.
+			array_pop($parts);
+		}
 
 		echo '<h2 class="lvmu-overview__title">' . esc_html(sprintf(
 			/* translators: %s: total size of the site */
@@ -789,6 +812,9 @@ class Page {
 				__('Measured %s ago.', 'labelvier-media-usage'),
 				human_time_diff($measured)
 			);
+		}
+		if ($shared) {
+			$description = trim(__('Plugins and system are shared by all sites of the network and count for the main site.', 'labelvier-media-usage') . ' ' . $description);
 		}
 		if ($description !== '') {
 			echo '<p class="description">' . esc_html($description) . '</p>';

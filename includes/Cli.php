@@ -18,14 +18,21 @@ class Cli {
 	 * [--force]
 	 * : Start even when a run is already in progress.
 	 *
+	 * [--network]
+	 * : On a multisite network: run for every site (archived, deleted and spam sites are skipped).
+	 *
 	 * ## EXAMPLES
 	 *
 	 *     wp lvmu index --sync
+	 *     wp lvmu index --network
 	 *
 	 * @param array $args
 	 * @param array $assoc_args
 	 */
 	public function index($args, $assoc_args): void {
+		if ($this->network('index', $assoc_args)) {
+			return;
+		}
 		if (!Scheduler::is_supported()) {
 			\WP_CLI::error(Scheduler::unsupported_message());
 		}
@@ -51,6 +58,9 @@ class Cli {
 	 *
 	 * ## OPTIONS
 	 *
+	 * [--network]
+	 * : On a multisite network: run for every site (archived, deleted and spam sites are skipped).
+	 *
 	 * [--format=<format>]
 	 * : Output format.
 	 * ---
@@ -64,6 +74,9 @@ class Cli {
 	 * @param array $assoc_args
 	 */
 	public function status($args, $assoc_args): void {
+		if ($this->network('status', $assoc_args)) {
+			return;
+		}
 		$state = ScanState::get();
 		foreach (['started_at', 'finished_at'] as $key) {
 			if ($state[$key]) {
@@ -78,6 +91,9 @@ class Cli {
 	 *
 	 * ## OPTIONS
 	 *
+	 * [--network]
+	 * : On a multisite network: run for every site (archived, deleted and spam sites are skipped).
+	 *
 	 * [--format=<format>]
 	 * : Output format.
 	 * ---
@@ -91,6 +107,9 @@ class Cli {
 	 * @param array $assoc_args
 	 */
 	public function summary($args, $assoc_args): void {
+		if ($this->network('summary', $assoc_args)) {
+			return;
+		}
 		$repo       = new FileRepository();
 		$summary    = $repo->summary();
 		$categories = $repo->category_summary();
@@ -198,6 +217,9 @@ class Cli {
 	 *
 	 * ## OPTIONS
 	 *
+	 * [--network]
+	 * : On a multisite network: run for every site (archived, deleted and spam sites are skipped).
+	 *
 	 * [--format=<format>]
 	 * : Output format.
 	 * ---
@@ -215,6 +237,9 @@ class Cli {
 	 * @param array $assoc_args
 	 */
 	public function size($args, $assoc_args): void {
+		if ($this->network('size', $assoc_args)) {
+			return;
+		}
 		$size = SiteSize::measure_and_store();
 
 		if (($assoc_args['format'] ?? 'table') === 'json') {
@@ -227,5 +252,63 @@ class Cli {
 			$rows[] = ['part' => $key, 'size' => size_format($size[$key], 2)];
 		}
 		\WP_CLI\Utils\format_items('table', $rows, ['part', 'size']);
+	}
+
+	/**
+	 * Run a command for every site of the network, each in its own WP-CLI process (so every
+	 * site boots with its own tables and Action Scheduler store). Returns false without
+	 * --network, so the command runs for the current site only.
+	 */
+	private function network(string $command, array $assoc_args): bool {
+		if (empty($assoc_args['network'])) {
+			return false;
+		}
+		if (!is_multisite()) {
+			\WP_CLI::error('--network only works on a multisite network.');
+		}
+		unset($assoc_args['network']);
+
+		$flags = '';
+		foreach ($assoc_args as $key => $value) {
+			$flags .= $value === true ? " --{$key}" : " --{$key}=" . escapeshellarg((string) $value);
+		}
+		// The child processes do not inherit --path or --allow-root from this process (for
+		// example when it runs through an @alias over SSH), so pass them on.
+		$flags .= ' --path=' . escapeshellarg(untrailingslashit(ABSPATH));
+		if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+			$flags .= ' --allow-root';
+		}
+		$json   = ($assoc_args['format'] ?? '') === 'json';
+		$output = [];
+		$failed = 0;
+
+		foreach (get_sites(['number' => 0, 'archived' => 0, 'deleted' => 0, 'spam' => 0]) as $site) {
+			$url    = $site->domain . $site->path;
+			$result = \WP_CLI::runcommand("lvmu {$command}{$flags} --url=" . escapeshellarg($url), [
+				'launch'     => true,
+				'exit_error' => false,
+				'return'     => 'all',
+			]);
+			if ($result->return_code) {
+				$failed++;
+				\WP_CLI::warning($url . ': ' . trim(preg_replace('/^Error:\s*/', '', (string) $result->stderr)));
+				continue;
+			}
+			if ($json) {
+				$output[$url] = json_decode((string) $result->stdout, true);
+				continue;
+			}
+			\WP_CLI::log('== ' . $url);
+			\WP_CLI::log(rtrim((string) $result->stdout));
+		}
+
+		if ($json) {
+			// One line, so scripts can pick the JSON out of output with notices around it.
+			\WP_CLI::line(wp_json_encode($output));
+		}
+		if ($failed) {
+			\WP_CLI::error(sprintf('%d site(s) failed.', $failed));
+		}
+		return true;
 	}
 }

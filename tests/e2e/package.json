@@ -1,0 +1,12 @@
+{
+  "name": "labelvier-media-usage-e2e",
+  "private": true,
+  "description": "Playwright tests against the local multisite network of tests/multisite/setup.sh",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.56.1"
+  }
+}

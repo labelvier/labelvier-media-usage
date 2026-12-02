@@ -6,6 +6,7 @@ use LabelvierMediaUsage\DeleteQueue;
 use LabelvierMediaUsage\Deleter;
 use LabelvierMediaUsage\FileRepository;
 use LabelvierMediaUsage\FileRules;
+use LabelvierMediaUsage\Network;
 
 if (!class_exists('WP_List_Table')) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
@@ -24,16 +25,20 @@ class FilesListTable extends \WP_List_Table {
 	/** @var array<int, int> Ids of files in pending/running delete jobs, as keys. */
 	private array $scheduled = [];
 
+	/** Whether the current user may delete (only super admins on a network). */
+	private bool $can_delete;
+
 	public function __construct(array $filters) {
 		parent::__construct(['singular' => 'file', 'plural' => 'lvmu-files', 'ajax' => false]);
 		$this->filters = $filters;
 		$this->repo    = new FileRepository();
 		$this->baseurl = untrailingslashit(wp_get_upload_dir()['baseurl']);
 		$this->scheduled = array_flip(DeleteQueue::scheduled_ids());
+		$this->can_delete = Network::can_delete();
 	}
 
 	public function get_columns(): array {
-		return [
+		$columns = [
 			'cb'        => '<input type="checkbox">',
 			'thumb'     => '<span class="screen-reader-text">' . esc_html__('Preview', 'labelvier-media-usage') . '</span>',
 			'file'      => __('File', 'labelvier-media-usage'),
@@ -44,6 +49,10 @@ class FilesListTable extends \WP_List_Table {
 			'usage'     => __('Usage', 'labelvier-media-usage'),
 			'mtime'     => __('Modified', 'labelvier-media-usage'),
 		];
+		if (!$this->can_delete) {
+			unset($columns['cb']);
+		}
+		return $columns;
 	}
 
 	protected function get_sortable_columns(): array {
@@ -56,7 +65,7 @@ class FilesListTable extends \WP_List_Table {
 	}
 
 	protected function get_bulk_actions(): array {
-		if (Deleter::disabled_reason() !== '') {
+		if (!$this->can_delete || Deleter::disabled_reason() !== '') {
 			return [];
 		}
 		return ['lvmu_delete' => __('Delete permanently', 'labelvier-media-usage')];
@@ -131,7 +140,7 @@ class FilesListTable extends \WP_List_Table {
 
 	/** Gmail-style "select all matching" and the used-files override. */
 	protected function extra_tablenav($which): void {
-		if ($which !== 'top' || Deleter::disabled_reason() !== '') {
+		if ($which !== 'top' || !$this->can_delete || Deleter::disabled_reason() !== '') {
 			return;
 		}
 		echo '<div class="alignleft actions lvmu-bulk-extra">';
@@ -273,8 +282,8 @@ class FilesListTable extends \WP_List_Table {
 			}
 		}
 		$del = wp_nonce_url(Page::url(['lvmu_action' => 'delete', 'file' => (int) $item->id]), 'lvmu_delete_' . (int) $item->id);
-		if ($scheduled || $this->is_protected($item) || Deleter::disabled_reason() !== '') {
-			// No delete action while scheduled, indexing or without a complete index.
+		if (!$this->can_delete || $scheduled || $this->is_protected($item) || Deleter::disabled_reason() !== '') {
+			// No delete action without the right, while scheduled, indexing or without a complete index.
 		} elseif ($item->usage_status === 'used') {
 			$actions['delete'] = '<a class="submitdelete lvmu-confirm lvmu-delete--locked" href="' . esc_url($del) . '" data-lvmu-used="1"' . $this->warn_attrs($item) . ' aria-disabled="true" title="' . esc_attr__("Check 'Also delete files marked as used' to delete this file", 'labelvier-media-usage') . '">' . esc_html__('Delete', 'labelvier-media-usage') . '</a>';
 		} else {

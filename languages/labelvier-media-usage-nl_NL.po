@@ -2,282 +2,410 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Label Vier Media Usage 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/labelvier-media-usage\n"
+"POT-Creation-Date: 2026-12-02T10:02:18+00:00\n"
+"PO-Revision-Date: 2026-10-07 12:00+0000\n"
 "Last-Translator: Label Vier <info@labelvier.nl>\n"
 "Language-Team: Label Vier\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-07T08:29:57+00:00\n"
-"PO-Revision-Date: 2026-10-07 12:00+0000\n"
-"Language: nl_NL\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: labelvier-media-usage\n"
 
 #. Plugin Name of the plugin
-#: labelvier-media-usage.php
+#: labelvier-media-usage.php:3
 msgid "Label Vier Media Usage"
 msgstr "Label Vier Mediagebruik"
 
 #. Description of the plugin
-#: labelvier-media-usage.php
+#: labelvier-media-usage.php:4
 msgid "Indexes every file in the uploads folder, links files to Media Library items and finds unused and orphaned files."
 msgstr "Indexeert elk bestand in de uploadmap, koppelt bestanden aan items in de Mediabibliotheek en vindt ongebruikte en losse bestanden."
 
 #. Author of the plugin
-#: labelvier-media-usage.php
+#: labelvier-media-usage.php:8
 msgid "Label Vier"
 msgstr "Label Vier"
 
 #. Author URI of the plugin
-#: labelvier-media-usage.php
+#: labelvier-media-usage.php:9
 msgid "https://labelvier.nl"
 msgstr "https://labelvier.nl"
 
-#: includes/Admin/FilesListTable.php:38
+#: includes/Admin/FilesListTable.php:43
 msgid "Preview"
 msgstr "Voorbeeld"
 
-#: includes/Admin/FilesListTable.php:39
+#: includes/Admin/FilesListTable.php:44
 msgid "File"
 msgstr "Bestand"
 
-#: includes/Admin/FilesListTable.php:40
-#: includes/Admin/Page.php:889
+#: includes/Admin/FilesListTable.php:45 includes/Admin/Page.php:945
 msgid "Type"
 msgstr "Type"
 
-#: includes/Admin/FilesListTable.php:41
-#: includes/Admin/Page.php:890
+#: includes/Admin/FilesListTable.php:46 includes/Admin/Page.php:946
 msgid "Role"
 msgstr "Rol"
 
-#: includes/Admin/FilesListTable.php:42
+#: includes/Admin/FilesListTable.php:47
 msgid "Size"
 msgstr "Grootte"
 
-#: includes/Admin/FilesListTable.php:43
+#: includes/Admin/FilesListTable.php:48
 msgid "Media item"
 msgstr "Media-item"
 
-#: includes/Admin/FilesListTable.php:44
-#: includes/Admin/Page.php:891
+#: includes/Admin/FilesListTable.php:49 includes/Admin/Page.php:947
 msgid "Usage"
 msgstr "Gebruik"
 
-#: includes/Admin/FilesListTable.php:45
+#: includes/Admin/FilesListTable.php:50
 msgid "Modified"
 msgstr "Gewijzigd"
 
-#: includes/Admin/FilesListTable.php:62
+#: includes/Admin/FilesListTable.php:71
 msgid "Delete permanently"
 msgstr "Definitief verwijderen"
 
-#: includes/Admin/FilesListTable.php:68
+#: includes/Admin/FilesListTable.php:77
 msgid "All"
 msgstr "Alle"
 
-#: includes/Admin/FilesListTable.php:69
-#: includes/Admin/FilesListTable.php:322
-#: includes/Admin/Page.php:794
-#: includes/Admin/Page.php:812
-#: includes/Admin/Page.php:893
+#: includes/Admin/FilesListTable.php:78 includes/Admin/FilesListTable.php:329
+#: includes/Admin/Page.php:851 includes/Admin/Page.php:867
+#: includes/Admin/Page.php:949
 msgid "Unused"
 msgstr "Ongebruikt"
 
-#: includes/Admin/FilesListTable.php:70
+#: includes/Admin/FilesListTable.php:79
 msgid "Orphaned"
 msgstr "Los"
 
-#: includes/Admin/FilesListTable.php:75
-#: includes/Admin/Page.php:734
+#: includes/Admin/FilesListTable.php:80 includes/Category.php:85
+msgid "Backups and copies"
+msgstr "Back-ups en kopieën"
+
+#: includes/Admin/FilesListTable.php:81 includes/Category.php:81
+msgid "Originals"
+msgstr "Originelen"
+
+#: includes/Admin/FilesListTable.php:82 includes/Category.php:83
 msgid "WebP copies"
 msgstr "WebP-kopieën"
 
-#: includes/Admin/FilesListTable.php:131
+#. translators: %s: number of items
+#: includes/Admin/FilesListTable.php:89
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] "%s item"
+msgstr[1] "%s items"
+
+#. translators: 1: number of items, 2: total size
+#: includes/Admin/FilesListTable.php:94
+#, php-format
+msgid "(%1$s - %2$s)"
+msgstr "(%1$s - %2$s)"
+
+#: includes/Admin/FilesListTable.php:138
 msgid "No files found."
 msgstr "Geen bestanden gevonden."
 
-#: includes/Admin/FilesListTable.php:141
+#: includes/Admin/FilesListTable.php:148
 msgid "Also delete files marked as used"
 msgstr "Ook bestanden verwijderen die als gebruikt zijn gemarkeerd"
 
-#: includes/Admin/FilesListTable.php:143
+#: includes/Admin/FilesListTable.php:150
 msgid "Warning: files marked as used are referenced in your content. Deleting them will break images and links."
 msgstr "Let op: bestanden die als gebruikt zijn gemarkeerd, staan in je content. Als je ze verwijdert, werken afbeeldingen en links niet meer."
 
-#: includes/Admin/FilesListTable.php:201
-#: includes/Admin/FilesListTable.php:250
+#: includes/Admin/FilesListTable.php:193
+msgid "This file is protected and is never deleted."
+msgstr "Dit bestand is beschermd en wordt nooit verwijderd."
+
+#: includes/Admin/FilesListTable.php:208 includes/Admin/FilesListTable.php:257
 msgid "Scheduled for deletion"
 msgstr "Ingepland voor verwijdering"
 
-#: includes/Admin/FilesListTable.php:206
+#: includes/Admin/FilesListTable.php:213
 msgid "Check 'Also delete files marked as used' to select this file"
 msgstr "Vink 'Ook bestanden verwijderen die als gebruikt zijn gemarkeerd' aan om dit bestand te selecteren"
 
-#: includes/Admin/FilesListTable.php:269
+#: includes/Admin/FilesListTable.php:262 includes/Category.php:86
+msgid "Protected"
+msgstr "Beschermd"
+
+#: includes/Admin/FilesListTable.php:270
+msgid "PHP or script file in uploads. This can be a sign of a hacked site. Deleting it can also break something that relies on it."
+msgstr "PHP- of scriptbestand in uploads. Dit kan een teken zijn van een gehackte site. Verwijderen kan ook iets breken dat ervan afhangt."
+
+#: includes/Admin/FilesListTable.php:271
+msgid "Check this file"
+msgstr "Controleer dit bestand"
+
+#: includes/Admin/FilesListTable.php:276
 msgid "View"
 msgstr "Bekijken"
 
-#: includes/Admin/FilesListTable.php:274
+#: includes/Admin/FilesListTable.php:281
 msgid "Edit attachment"
 msgstr "Bijlage bewerken"
 
-#: includes/Admin/FilesListTable.php:281
+#: includes/Admin/FilesListTable.php:288
 msgid "Check 'Also delete files marked as used' to delete this file"
 msgstr "Vink 'Ook bestanden verwijderen die als gebruikt zijn gemarkeerd' aan om dit bestand te verwijderen"
 
-#: includes/Admin/FilesListTable.php:281
-#: includes/Admin/FilesListTable.php:283
+#: includes/Admin/FilesListTable.php:288 includes/Admin/FilesListTable.php:290
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: includes/Admin/FilesListTable.php:305
+#: includes/Admin/FilesListTable.php:312
 msgid "Not in Media Library"
 msgstr "Niet in de Mediabibliotheek"
 
 #. translators: %d: attachment ID
-#: includes/Admin/FilesListTable.php:311
+#: includes/Admin/FilesListTable.php:318
+#, php-format
 msgid "Attachment #%d"
 msgstr "Bijlage #%d"
 
-#: includes/Admin/FilesListTable.php:321
-#: includes/Admin/Page.php:794
-#: includes/Admin/Page.php:811
-#: includes/Admin/Page.php:892
+#: includes/Admin/FilesListTable.php:328 includes/Admin/Page.php:851
+#: includes/Admin/Page.php:866 includes/Admin/Page.php:948
 msgid "Used"
 msgstr "Gebruikt"
 
-#: includes/Admin/FilesListTable.php:323
-#: includes/Admin/Page.php:894
+#: includes/Admin/FilesListTable.php:330 includes/Admin/Page.php:950
 msgid "Unknown"
 msgstr "Onbekend"
 
-#: includes/Admin/FilesListTable.php:335
+#: includes/Admin/FilesListTable.php:342
 msgid "Where used"
 msgstr "Waar gebruikt"
 
-#: includes/Admin/Page.php:39
+#: includes/Admin/NetworkPage.php:33 includes/Admin/NetworkPage.php:34
+#: includes/Admin/NetworkPage.php:85 includes/Admin/Page.php:129
+#: includes/Admin/Page.php:130 includes/Admin/Page.php:500
+msgid "Media Usage"
+msgstr "Mediagebruik"
+
+#: includes/Admin/NetworkPage.php:77 includes/Admin/Page.php:492
+msgid "You are not allowed to access this page."
+msgstr "Je hebt geen toegang tot deze pagina."
+
+#: includes/Admin/NetworkPage.php:86
+msgid "Every site indexes its own uploads folder every night. Open a site to see its files and to clean up."
+msgstr "Elke site indexeert 's nachts zijn eigen uploadsmap. Open een site om de bestanden te zien en op te ruimen."
+
+#: includes/Admin/NetworkPage.php:89
+msgid "Media usage per site"
+msgstr "Mediagebruik per site"
+
+#: includes/Admin/NetworkPage.php:92
+msgid "Site"
+msgstr "Site"
+
+#: includes/Admin/NetworkPage.php:93
+msgid "Size of the site"
+msgstr "Grootte van de site"
+
+#: includes/Admin/NetworkPage.php:94 includes/Admin/Page.php:784
+msgid "Media"
+msgstr "Media"
+
+#: includes/Admin/NetworkPage.php:95
+msgid "Unused media"
+msgstr "Ongebruikte media"
+
+#: includes/Admin/NetworkPage.php:96
+msgid "Last index"
+msgstr "Laatste index"
+
+#: includes/Admin/NetworkPage.php:118 includes/Admin/NetworkPage.php:128
+#: includes/Admin/Page.php:469
+msgid "Indexing…"
+msgstr "Bezig met indexeren…"
+
+#: includes/Admin/NetworkPage.php:118
+msgid "Not indexed yet"
+msgstr "Nog niet geïndexeerd"
+
+#. translators: 1: number of files, 2: total size
+#: includes/Admin/NetworkPage.php:123 includes/Admin/Page.php:618
+#, php-format
+msgid "%1$s file (%2$s)"
+msgid_plural "%1$s files (%2$s)"
+msgstr[0] "%1$s bestand (%2$s)"
+msgstr[1] "%1$s bestanden (%2$s)"
+
+#: includes/Admin/NetworkPage.php:126
+#, php-format
+msgid "%s ago"
+msgstr "%s geleden"
+
+#: includes/Admin/NetworkPage.php:136
+msgid "Pages"
+msgstr "Pagina's"
+
+#. translators: %s: total size
+#: includes/Admin/NetworkPage.php:168
+#, php-format
+msgid "Folders of deleted sites: %s"
+msgstr "Mappen van verwijderde sites: %s"
+
+#: includes/Admin/NetworkPage.php:171
+msgid "These folders in uploads belong to sites that no longer exist. No site uses them. The plugin does not delete them: check them and remove them through SFTP or the file manager of the hosting."
+msgstr "Deze mappen in uploads horen bij sites die niet meer bestaan. Geen enkele site gebruikt ze. De plugin verwijdert ze niet: controleer ze en verwijder ze via SFTP of het bestandsbeheer van de hosting."
+
+#: includes/Admin/Page.php:42
 msgid "Scanning files on disk"
 msgstr "Bestanden op de schijf doorzoeken"
 
-#: includes/Admin/Page.php:40
+#: includes/Admin/Page.php:43
 msgid "Linking files to Media Library items"
 msgstr "Bestanden koppelen aan items in de Mediabibliotheek"
 
-#: includes/Admin/Page.php:41
+#: includes/Admin/Page.php:44
 msgid "Searching the database for references"
 msgstr "In de database zoeken naar verwijzingen"
 
-#: includes/Admin/Page.php:42
+#: includes/Admin/Page.php:45
 msgid "Resolving usage"
 msgstr "Gebruik bepalen"
 
-#: includes/Admin/Page.php:43
+#: includes/Admin/Page.php:46
 msgid "Finishing up"
 msgstr "Afronden"
 
-#: includes/Admin/Page.php:67
+#: includes/Admin/Page.php:70
 msgid "About all files"
 msgstr "Over alle bestanden"
 
-#: includes/Admin/Page.php:67
+#: includes/Admin/Page.php:70
 msgid "Every image, video, audio file and document in wp-content/uploads, linked to a Media Library item where possible. Sizes are read from disk, so they include every generated thumbnail."
 msgstr "Elke afbeelding, video, audiobestand en elk document in wp-content/uploads, waar mogelijk gekoppeld aan een item in de Mediabibliotheek. De groottes komen van de schijf, dus alle gegenereerde thumbnails tellen mee."
 
-#: includes/Admin/Page.php:68
+#: includes/Admin/Page.php:71
 msgid "About unused files"
 msgstr "Over ongebruikte bestanden"
 
-#: includes/Admin/Page.php:68
+#: includes/Admin/Page.php:71
 msgid "Not referenced anywhere in the database, in the active theme files or in text files inside uploads. This is checked again right before deleting. Links from plugin code, other sites, newsletters or emails cannot be detected. Revisions, trashed posts and the \"uploaded to\" parent do not count as use."
 msgstr "Nergens vermeld in de database, in de bestanden van het actieve thema of in tekstbestanden in uploads. Dit wordt vlak voor het verwijderen nog een keer gecontroleerd. Links vanuit plugincode, andere sites, nieuwsbrieven of e-mails zien we niet. Revisies, berichten in de prullenbak en het bericht waaraan een bestand is geüpload, tellen niet als gebruik."
 
-#: includes/Admin/Page.php:69
+#: includes/Admin/Page.php:72
 msgid "About orphaned files"
 msgstr "Over losse bestanden"
 
-#: includes/Admin/Page.php:69
+#: includes/Admin/Page.php:72
 msgid "Media files on disk that are not part of any Media Library item, such as leftover sizes of deleted items. They can still be in use, for example hard-coded in content."
 msgstr "Mediabestanden op de schijf die bij geen enkel item in de Mediabibliotheek horen, zoals restanten van verwijderde items. Ze kunnen toch in gebruik zijn, bijvoorbeeld als vaste link in content."
 
-#: includes/Admin/Page.php:70
+#: includes/Admin/Page.php:73
 msgid "About orphaned and unused files"
 msgstr "Over losse en ongebruikte bestanden"
 
-#: includes/Admin/Page.php:70
+#: includes/Admin/Page.php:73
 msgid "The safest group to clean up: not in the Media Library and not referenced anywhere. Plugin cache folders (for example elementor/css) are regenerated by their plugin when needed."
 msgstr "De veiligste groep om op te ruimen: niet in de Mediabibliotheek en nergens vermeld. Cachemappen van plugins (zoals elementor/css) maakt de plugin zelf weer aan als dat nodig is."
 
 #: includes/Admin/Page.php:74
+msgid "About backups and copies"
+msgstr "Over back-ups en kopieën"
+
+#: includes/Admin/Page.php:74
+msgid "Copies of media in folders outside the year/month structure (for example a nested uploads/uploads folder after a migration, or sites/2 left over from a multisite) and backups made by optimization plugins (ShortPixel). Usually they take up a lot of space and nothing uses them anymore, but old links can still point to them and optimizer backups are the only way to restore originals. Check that you no longer need them before you delete. Unused files can be deleted after an extra confirmation."
+msgstr "Kopieën van media in mappen buiten de jaar/maand-structuur (bijvoorbeeld een geneste uploads/uploads-map na een migratie, of sites/2 uit een multisite) en back-ups van optimalisatieplugins (ShortPixel). Ze nemen vaak veel ruimte in en worden meestal niet meer gebruikt, maar oude links kunnen er nog naar wijzen en back-ups van optimalisatieplugins zijn de enige manier om originelen terug te zetten. Controleer voor je verwijdert of je ze echt niet meer nodig hebt. Ongebruikte bestanden kun je na een extra bevestiging verwijderen."
+
+#: includes/Admin/Page.php:75
 msgid "About originals"
 msgstr "Over originelen"
 
-#: includes/Admin/Page.php:74
+#: includes/Admin/Page.php:75
 msgid "WordPress keeps the full size upload next to the -scaled file it actually serves. An original only counts as used when something links to it directly. Deleting an unused original keeps the Media Library item working: regenerating thumbnails falls back to the -scaled file, the image editor already uses the -scaled file and the frontend never uses the original. You lose the full resolution file itself (for downloads or print) and sizes larger than the -scaled file (default 2560px on the longest side)."
 msgstr "WordPress bewaart de originele upload naast het -scaled bestand dat je website echt laat zien. Een origineel telt alleen als gebruikt als er direct naar gelinkt wordt. Verwijder je een ongebruikt origineel, dan blijft het item in de Mediabibliotheek werken. Thumbnails opnieuw genereren gebruikt dan het -scaled bestand, de afbeeldingseditor gebruikt dat al en de website zelf gebruikt het origineel nooit. Je verliest wel het bestand in volle resolutie (voor downloads of drukwerk) en formaten groter dan het -scaled bestand (standaard 2560px aan de lange zijde)."
 
-#: includes/Admin/Page.php:75
+#: includes/Admin/Page.php:76
 msgid "About WebP copies"
 msgstr "Over WebP-kopieën"
 
-#: includes/Admin/Page.php:75
+#: includes/Admin/Page.php:76
 msgid "Copies made by optimizer plugins (SiteGround Optimizer, EWWW and others) as foo.jpg.webp or foo.webp. WordPress does not know about them, so they follow the usage of their source image. Deleting them while the optimizer is active means it serves the original instead or regenerates them."
 msgstr "Kopieën die optimalisatieplugins (SiteGround Optimizer, EWWW en andere) maken als foo.jpg.webp of foo.webp. WordPress kent ze niet, dus ze volgen het gebruik van de afbeelding waar ze van komen. Verwijder je ze terwijl de plugin actief is, dan toont die de originele afbeelding of maakt hij de kopieën opnieuw aan."
 
-#: includes/Admin/Page.php:78
+#: includes/Admin/Page.php:79
 msgid "About main files"
 msgstr "Over hoofdbestanden"
 
-#: includes/Admin/Page.php:78
+#: includes/Admin/Page.php:79
 msgid "The main file is the one WordPress serves, often the -scaled version. Deleting a main file deletes the whole Media Library item, including all its sizes."
 msgstr "Het hoofdbestand is het bestand dat WordPress laat zien, vaak de -scaled versie. Verwijder je een hoofdbestand, dan verdwijnt het hele item uit de Mediabibliotheek, met alle formaten."
 
-#: includes/Admin/Page.php:79
+#: includes/Admin/Page.php:80
 msgid "About generated sizes"
 msgstr "Over gegenereerde formaten"
 
-#: includes/Admin/Page.php:79
+#: includes/Admin/Page.php:80
 msgid "Generated sizes are the thumbnails WordPress creates for an item. They follow the usage of that item."
 msgstr "Gegenereerde formaten zijn de thumbnails die WordPress van een item maakt. Ze volgen het gebruik van dat item."
 
-#: includes/Admin/Page.php:82
+#: includes/Admin/Page.php:83
 msgid "About used files"
 msgstr "Over gebruikte bestanden"
 
-#: includes/Admin/Page.php:82
+#: includes/Admin/Page.php:83
 msgid "The \"Where used\" column shows what references the file. Used files are locked and cannot be deleted unless \"Also delete files marked as used\" is checked."
 msgstr "In de kolom \"Waar gebruikt\" zie je waar het bestand wordt gebruikt. Gebruikte bestanden zijn vergrendeld. Je kunt ze alleen verwijderen als \"Ook bestanden verwijderen die als gebruikt zijn gemarkeerd\" aanstaat."
 
-#: includes/Admin/Page.php:129
-#: includes/Admin/Page.php:130
-#: includes/Admin/Page.php:491
-msgid "Media Usage"
-msgstr "Mediagebruik"
-
 #. translators: %s: total size
 #: includes/Admin/Page.php:154
+#, php-format
 msgid "Permanently delete 1 file (%s)? This cannot be undone."
 msgstr "1 bestand (%s) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #. translators: 1: number of files, 2: total size
 #: includes/Admin/Page.php:156
+#, php-format
 msgid "Permanently delete %1$s files (%2$s)? This cannot be undone."
 msgstr "%1$s bestanden (%2$s) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #. translators: %s: total size
 #: includes/Admin/Page.php:158
+#, php-format
 msgid "Permanently delete the 1 matching file (%s)? This cannot be undone."
 msgstr "Het ene passende bestand (%s) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #. translators: 1: number of files, 2: total size
 #: includes/Admin/Page.php:160
+#, php-format
 msgid "Permanently delete ALL %1$s matching files (%2$s)? This cannot be undone."
 msgstr "ALLE %1$s passende bestanden (%2$s) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #: includes/Admin/Page.php:161
 msgid "Files marked as used are included. Deleting them may break your site. Continue?"
 msgstr "Bestanden die als gebruikt zijn gemarkeerd, doen mee. Als je ze verwijdert, kan je site stuk gaan. Doorgaan?"
+
+#. translators: %s: number of files
+#: includes/Admin/Page.php:163
+#, php-format
+msgid "%s of the selected files are PHP or script files. Deleting them can break something on the site. Continue?"
+msgstr "%s van de geselecteerde bestanden zijn PHP- of scriptbestanden. Verwijderen kan iets op de site breken. Doorgaan?"
+
+#: includes/Admin/Page.php:164
+msgid "1 of the selected files is a PHP or script file. Deleting it can break something on the site. Continue?"
+msgstr "1 van de geselecteerde bestanden is een PHP- of scriptbestand. Verwijderen kan iets op de site breken. Doorgaan?"
+
+#. translators: %s: number of files
+#: includes/Admin/Page.php:166
+#, php-format
+msgid "%s of the selected files are copies or backups. Check that you really no longer need them."
+msgstr "%s van de geselecteerde bestanden zijn kopieën of back-ups. Controleer of je ze echt niet meer nodig hebt."
+
+#: includes/Admin/Page.php:167
+msgid "1 of the selected files is a copy or backup. Check that you really no longer need it."
+msgstr "1 van de geselecteerde bestanden is een kopie of back-up. Controleer of je het echt niet meer nodig hebt."
 
 #: includes/Admin/Page.php:168
 msgid "Permanently delete this file? This cannot be undone."
@@ -293,6 +421,7 @@ msgstr "1 bestand op deze pagina is geselecteerd."
 
 #. translators: %s: number of files
 #: includes/Admin/Page.php:172
+#, php-format
 msgid "%s files on this page are selected."
 msgstr "%s bestanden op deze pagina zijn geselecteerd."
 
@@ -302,6 +431,7 @@ msgstr "Het ene passende bestand is geselecteerd."
 
 #. translators: %s: number of files
 #: includes/Admin/Page.php:175
+#, php-format
 msgid "All %s matching files are selected."
 msgstr "Alle %s passende bestanden zijn geselecteerd."
 
@@ -311,6 +441,7 @@ msgstr "Selecteer het ene passende bestand"
 
 #. translators: %s: number of files
 #: includes/Admin/Page.php:178
+#, php-format
 msgid "Select all %s matching files"
 msgstr "Selecteer alle %s passende bestanden"
 
@@ -326,319 +457,450 @@ msgstr "Index is klaar."
 msgid "Files per page"
 msgstr "Bestanden per pagina"
 
-#: includes/Admin/Page.php:318
+#: includes/Admin/Page.php:199
+msgid "You are not allowed to delete files."
+msgstr "Je mag geen bestanden verwijderen."
+
+#: includes/Admin/Page.php:327
 msgid "You are not allowed to do this."
 msgstr "Je mag dit niet doen."
 
 #. translators: %s: number of files
-#: includes/Admin/Page.php:392
+#: includes/Admin/Page.php:401
+#, php-format
 msgid "File found: %s"
 msgid_plural "Files found: %s"
 msgstr[0] "Bestand gevonden: %s"
 msgstr[1] "Bestanden gevonden: %s"
 
 #. translators: 1: done, 2: total
-#: includes/Admin/Page.php:402
+#: includes/Admin/Page.php:411
+#, php-format
 msgid "Linking Media Library items: %1$s of %2$s"
 msgstr "Items in de Mediabibliotheek koppelen: %1$s van %2$s"
 
 #. translators: 1: done, 2: total
-#: includes/Admin/Page.php:412
+#: includes/Admin/Page.php:421
+#, php-format
 msgid "Scanning database tables: %1$s of %2$s"
 msgstr "Databasetabellen doorzoeken: %1$s van %2$s"
 
 #. translators: 1: done, 2: total
-#: includes/Admin/Page.php:426
+#: includes/Admin/Page.php:435
+#, php-format
 msgid "Checking files: %1$s of %2$s"
 msgstr "Bestanden controleren: %1$s van %2$s"
 
-#: includes/Admin/Page.php:430
-#: includes/Admin/Page.php:432
+#: includes/Admin/Page.php:439 includes/Admin/Page.php:441
 msgid "Checking resized image versions"
 msgstr "Verkleinde versies van afbeeldingen controleren"
 
 #. translators: %s: relative time
-#: includes/Admin/Page.php:456
+#: includes/Admin/Page.php:465
+#, php-format
 msgid "Last indexed %s ago"
 msgstr "%s geleden voor het laatst geïndexeerd"
 
-#: includes/Admin/Page.php:458
+#: includes/Admin/Page.php:467
 msgid "Never indexed before"
 msgstr "Nog niet eerder geïndexeerd"
 
-#: includes/Admin/Page.php:458
+#: includes/Admin/Page.php:467
 msgid "Never indexed"
 msgstr "Nog nooit geïndexeerd"
 
-#: includes/Admin/Page.php:460
-msgid "Indexing…"
-msgstr "Bezig met indexeren…"
+#: includes/Admin/Page.php:507
+msgid "You can view this overview. Deleting files is done by the network administrator."
+msgstr "Je kunt dit overzicht bekijken. Bestanden verwijderen doet de netwerkbeheerder."
 
-#: includes/Admin/Page.php:483
-msgid "You are not allowed to access this page."
-msgstr "Je hebt geen toegang tot deze pagina."
-
-#: includes/Admin/Page.php:508
+#: includes/Admin/Page.php:521
 msgid "Files"
 msgstr "Bestanden"
 
-#: includes/Admin/Page.php:529
+#: includes/Admin/Page.php:546
 msgid "Indexing started. This page updates automatically."
 msgstr "Indexeren is gestart. Deze pagina ververst vanzelf."
 
-#: includes/Admin/Page.php:531
+#: includes/Admin/Page.php:548
 msgid "Could not start indexing (already running or the scheduler is unavailable)."
 msgstr "Indexeren starten lukt niet. Het draait al of de planner is niet beschikbaar."
 
-#: includes/Admin/Page.php:537
-#: includes/Admin/Page.php:639
+#: includes/Admin/Page.php:554 includes/Admin/Page.php:659
 msgid "Scheduled deletion cancelled."
 msgstr "De geplande verwijdering is geannuleerd."
 
-#: includes/Admin/Page.php:539
+#: includes/Admin/Page.php:556
 msgid "The scheduled deletion could not be cancelled: it has already started or finished."
 msgstr "Annuleren lukt niet: de geplande verwijdering is al begonnen of klaar."
 
 #. translators: %s: number of files and size, like "12 files, 34 MB"
-#: includes/Admin/Page.php:546
+#: includes/Admin/Page.php:563
+#, php-format
 msgid "Deletion of %s scheduled."
 msgstr "Verwijdering van %s is ingepland."
 
-#: includes/Admin/Page.php:548
+#: includes/Admin/Page.php:565
 msgid "Nothing was scheduled: no files selected, already scheduled, or deleting is disabled."
 msgstr "Er is niets ingepland. Er zijn geen bestanden geselecteerd, ze waren al ingepland of verwijderen staat uit."
 
 #. translators: 1: number of files, 2: freed size
-#: includes/Admin/Page.php:564
-#: includes/Admin/Page.php:634
+#: includes/Admin/Page.php:581 includes/Admin/Page.php:654
+#, php-format
 msgid "Deleted %1$s file, freed %2$s."
 msgid_plural "Deleted %1$s files, freed %2$s."
 msgstr[0] "%1$s bestand verwijderd, %2$s vrijgemaakt."
 msgstr[1] "%1$s bestanden verwijderd, %2$s vrijgemaakt."
 
 #. translators: %s: number of files
-#: includes/Admin/Page.php:568
+#: includes/Admin/Page.php:585
+#, php-format
 msgid "%s more file was not processed in this request; repeat the action to continue."
 msgid_plural "%s more files were not processed in this request; repeat the action to continue."
 msgstr[0] "%s bestand is in dit verzoek niet verwerkt. Herhaal de actie om door te gaan."
 msgstr[1] "%s bestanden zijn in dit verzoek niet verwerkt. Herhaal de actie om door te gaan."
 
 #. translators: %s: number of files
-#: includes/Admin/Page.php:572
-#: includes/Admin/Page.php:651
+#: includes/Admin/Page.php:589 includes/Admin/Page.php:671
+#, php-format
 msgid "Skipped (%s)"
 msgstr "Overgeslagen (%s)"
 
-#. translators: %s: number of files
-#: includes/Admin/Page.php:572
-#: includes/Admin/Page.php:651
+#: includes/Admin/Page.php:589 includes/Admin/Page.php:671
+#, php-format
 msgid "Errors (%s)"
 msgstr "Fouten (%s)"
 
-#: includes/Admin/Page.php:598
+#: includes/Admin/Page.php:615
 msgid "unknown user"
 msgstr "onbekende gebruiker"
 
-#. translators: 1: number of files, 2: total size
-#: includes/Admin/Page.php:601
-msgid "%1$s file (%2$s)"
-msgid_plural "%1$s files (%2$s)"
-msgstr[0] "%1$s bestand (%2$s)"
-msgstr[1] "%1$s bestanden (%2$s)"
-
 #. translators: 1: files and size, 2: relative time, 3: user name
-#: includes/Admin/Page.php:610
-msgid "Scheduled: delete %1$s — queued %2$s ago by %3$s"
-msgstr "Ingepland: %1$s verwijderen. %3$s heeft dit %2$s geleden in de wachtrij gezet"
+#: includes/Admin/Page.php:626
+#, php-format
+msgid "Queued — starts when the job before it is done: delete %1$s — queued %2$s ago by %3$s"
+msgstr "In de wachtrij — start als de taak hiervoor klaar is: %1$s verwijderen. %3$s heeft dit %2$s geleden in de wachtrij gezet"
 
-#: includes/Admin/Page.php:607
-#: includes/Admin/Page.php:616
-#: includes/Admin/Page.php:622
+#: includes/Admin/Page.php:627 includes/Admin/Page.php:636
+#: includes/Admin/Page.php:642
 msgid "Cancel"
 msgstr "Annuleren"
 
+#. translators: 1: files and size, 2: relative time, 3: user name
+#: includes/Admin/Page.php:630
+#, php-format
+msgid "Scheduled: delete %1$s — queued %2$s ago by %3$s"
+msgstr "Ingepland: %1$s verwijderen. %3$s heeft dit %2$s geleden in de wachtrij gezet"
+
 #. translators: 1: files and size, 2: files done, 3: total files
-#: includes/Admin/Page.php:625
+#: includes/Admin/Page.php:641
+#, php-format
+msgid "Stalled — will resume automatically within a few minutes: deleting %1$s, %2$s of %3$s done"
+msgstr "Gestopt — wordt binnen een paar minuten automatisch hervat: %1$s verwijderen, %2$s van %3$s klaar"
+
+#: includes/Admin/Page.php:642
+msgid "Resume now"
+msgstr "Nu hervatten"
+
+#. translators: 1: files and size, 2: files done, 3: total files
+#: includes/Admin/Page.php:645
+#, php-format
 msgid "Deleting %1$s: %2$s of %3$s done"
 msgstr "%1$s verwijderen: %2$s van %3$s klaar"
 
-#: includes/Admin/Page.php:636
+#: includes/Admin/Page.php:656
 msgid "Scheduled deletion failed."
 msgstr "De geplande verwijdering is mislukt."
 
 #. translators: %s: number of files
-#: includes/Admin/Page.php:643
+#: includes/Admin/Page.php:663
+#, php-format
 msgid "Skipped: %s."
 msgstr "Overgeslagen: %s."
 
 #. translators: %s: number of files
-#: includes/Admin/Page.php:647
+#: includes/Admin/Page.php:667
+#, php-format
 msgid "Errors: %s."
 msgstr "Fouten: %s."
 
-#: includes/Admin/Page.php:649
+#: includes/Admin/Page.php:669
 msgid "Dismiss"
 msgstr "Sluiten"
 
-#: includes/Admin/Page.php:677
+#: includes/Admin/Page.php:697
 msgid "The uploads folder has never been indexed. Click \"Index now\" to build the file index."
 msgstr "De uploadmap is nog nooit geïndexeerd. Klik op \"Nu indexeren\" om de bestandsindex op te bouwen."
 
-#: includes/Admin/Page.php:680
+#: includes/Admin/Page.php:700
 msgid "The last index run failed."
 msgstr "De laatste indexering is mislukt."
 
-#: includes/Admin/Page.php:692
+#: includes/Admin/Page.php:712
 msgid "Indexing progress"
 msgstr "Voortgang van het indexeren"
 
-#: includes/Admin/Page.php:694
+#: includes/Admin/Page.php:714
 msgid "Indexes automatically every night at 03:00 via Action Scheduler."
 msgstr "Indexeert elke nacht om 03:00 uur automatisch via Action Scheduler."
 
-#: includes/Admin/Page.php:702
+#: includes/Admin/Page.php:722
 msgid "Restart index"
 msgstr "Index opnieuw starten"
 
-#: includes/Admin/Page.php:704
+#: includes/Admin/Page.php:724
 msgid "Index now"
 msgstr "Nu indexeren"
 
 #. translators: 1: step, 2: total steps, 3: phase label
-#: includes/Admin/Page.php:713
+#: includes/Admin/Page.php:733
+#, php-format
 msgid "Step %1$d of %2$d: %3$s"
 msgstr "Stap %1$d van %2$d: %3$s"
 
-#: includes/Admin/Page.php:717
+#: includes/Admin/Page.php:737
 msgid "Starting…"
 msgstr "Starten…"
 
-#: includes/Admin/Page.php:725
+#: includes/Admin/Page.php:745
 msgid "Full size upload kept next to the -scaled file. Only used when linked directly; safe to delete in most cases."
 msgstr "De originele upload, bewaard naast het -scaled bestand. Telt alleen als gebruikt bij een directe link. Meestal kun je hem veilig verwijderen."
 
-#: includes/Admin/Page.php:733
-msgid "Generated sizes"
-msgstr "Gegenereerde formaten"
+#: includes/Admin/Page.php:755
+msgid "None"
+msgstr "Geen"
 
-#: includes/Admin/Page.php:839
+#: includes/Admin/Page.php:778
+msgid "The size of the site is being measured."
+msgstr "We meten de grootte van de site. Kom straks even terug voor het resultaat."
+
+#: includes/Admin/Page.php:785
+msgid "Database"
+msgstr "Database"
+
+#: includes/Admin/Page.php:787
+msgid "Plugins and system"
+msgstr "Plugins en systeem"
+
+#. translators: %s: total size of the site
+#: includes/Admin/Page.php:797
+#, php-format
+msgid "Size of the site: %s"
+msgstr "Grootte van de site: %s"
+
+#. translators: %s: relative time, like "2 hours"
+#: includes/Admin/Page.php:812
+#, php-format
+msgid "Measured %s ago."
+msgstr "%s geleden gemeten."
+
+#: includes/Admin/Page.php:817
+msgid "Plugins and system are shared by all sites of the network and count for the main site."
+msgstr "Plugins en systeem worden gedeeld door alle sites van het netwerk en tellen mee bij de hoofdsite."
+
+#. translators: 1: number of files, 2: total size
+#: includes/Admin/Page.php:836
+#, php-format
+msgid "Files in uploads: %1$s - %2$s"
+msgstr "Bestanden in uploads: %1$s · %2$s"
+
+#: includes/Admin/Page.php:837 includes/Admin/Page.php:843
+#, php-format
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] "%s bestand"
+msgstr[1] "%s bestanden"
+
+#. translators: 1: number of files, 2: total size
+#: includes/Admin/Page.php:842
+#, php-format
+msgid "Of which unused: %1$s - %2$s"
+msgstr "Waarvan ongebruikt: %1$s · %2$s"
+
+#: includes/Admin/Page.php:849
+msgid "Files in uploads per category"
+msgstr "Bestanden in uploads per categorie"
+
+#: includes/Admin/Page.php:850
+msgid "Category"
+msgstr "Categorie"
+
+#: includes/Admin/Page.php:850 includes/Admin/Page.php:865
+#: includes/Admin/Page.php:878
+msgid "Total"
+msgstr "Totaal"
+
+#: includes/Admin/Page.php:890
 msgid "Size by file type"
 msgstr "Grootte per bestandstype"
 
-#: includes/Admin/Page.php:840
+#: includes/Admin/Page.php:891
 msgid "Size share by file type"
 msgstr "Aandeel in grootte per bestandstype"
 
-#: includes/Admin/Page.php:858
+#: includes/Admin/Page.php:909
 msgid "Images"
 msgstr "Afbeeldingen"
 
-#: includes/Admin/Page.php:859
+#: includes/Admin/Page.php:910
 msgid "Video"
 msgstr "Video"
 
-#: includes/Admin/Page.php:860
+#: includes/Admin/Page.php:911
 msgid "Audio"
 msgstr "Audio"
 
-#: includes/Admin/Page.php:861
+#: includes/Admin/Page.php:912
 msgid "Documents"
 msgstr "Documenten"
 
-#: includes/Admin/Page.php:862
+#: includes/Admin/Page.php:913
 msgid "Archives"
 msgstr "Archieven"
 
-#: includes/Admin/Page.php:863
+#: includes/Admin/Page.php:914
 msgid "Databases"
 msgstr "Databases"
 
-#: includes/Admin/Page.php:864
+#: includes/Admin/Page.php:915
 msgid "Logs"
 msgstr "Logbestanden"
 
-#: includes/Admin/Page.php:865
+#: includes/Admin/Page.php:916
 msgid "Code"
 msgstr "Code"
 
-#: includes/Admin/Page.php:866
+#: includes/Admin/Page.php:917
 msgid "Other"
 msgstr "Overig"
 
-#: includes/Admin/Page.php:872
+#: includes/Admin/Page.php:928
 msgid "Main"
 msgstr "Hoofdbestand"
 
-#: includes/Admin/Page.php:873
+#: includes/Admin/Page.php:929
 msgid "Original"
 msgstr "Origineel"
 
-#: includes/Admin/Page.php:874
+#: includes/Admin/Page.php:930
 msgctxt "file role: generated image size"
 msgid "Size"
 msgstr "Formaat"
 
-#: includes/Admin/Page.php:875
+#: includes/Admin/Page.php:931
 msgid "WebP"
 msgstr "WebP"
 
-#: includes/Admin/Page.php:876
+#: includes/Admin/Page.php:932
 msgid "Orphan"
 msgstr "Los bestand"
 
-#: includes/Admin/Page.php:889
+#: includes/Admin/Page.php:945
 msgid "All types"
 msgstr "Alle types"
 
-#: includes/Admin/Page.php:890
+#: includes/Admin/Page.php:946
 msgid "All roles"
 msgstr "Alle rollen"
 
-#: includes/Admin/Page.php:891
+#: includes/Admin/Page.php:947
 msgid "Any usage"
 msgstr "Elk gebruik"
 
 #. translators: %s: size like 1 MB
-#: includes/Admin/Page.php:901
+#: includes/Admin/Page.php:957
+#, php-format
 msgid "%s or larger"
 msgstr "%s of groter"
 
-#: includes/Admin/Page.php:904
+#: includes/Admin/Page.php:960
 msgid "Minimum size"
 msgstr "Minimale grootte"
 
-#: includes/Admin/Page.php:904
+#: includes/Admin/Page.php:960
 msgid "Any size"
 msgstr "Elke grootte"
 
-#: includes/Admin/Page.php:906
+#: includes/Admin/Page.php:962
 msgid "Orphaned only"
 msgstr "Alleen losse bestanden"
 
-#: includes/Admin/Page.php:907
+#: includes/Admin/Page.php:963
 msgid "Search path"
 msgstr "Pad zoeken"
 
-#: includes/Admin/Page.php:908
+#: includes/Admin/Page.php:964
 msgid "Search path…"
 msgstr "Pad zoeken…"
 
-#: includes/Admin/Page.php:909
+#: includes/Admin/Page.php:965
 msgid "Filter"
 msgstr "Filteren"
 
-#: includes/Admin/Page.php:911
+#: includes/Admin/Page.php:967
 msgid "Reset"
 msgstr "Herstellen"
 
+#: includes/Category.php:80
+msgid "Media items"
+msgstr "Media-items"
+
+#: includes/Category.php:82
+msgid "Generated sizes"
+msgstr "Gegenereerde formaten"
+
+#: includes/Category.php:84
+msgid "Loose files"
+msgstr "Losse bestanden"
+
+#: includes/Category.php:92
+msgid "The file your site shows, one per item in the Media Library"
+msgstr "Het bestand dat je site toont, één per item in de Mediabibliotheek"
+
+#: includes/Category.php:93
+msgid "Original upload next to the -scaled file, not visible in the Media Library"
+msgstr "Originele upload naast het -scaled bestand, niet zichtbaar in de Mediabibliotheek"
+
+#: includes/Category.php:94
+msgid "Thumbnails and other sizes"
+msgstr "Thumbnails en andere maten"
+
+#: includes/Category.php:95
+msgid "Copies made by optimizer plugins"
+msgstr "Kopieën van optimalisatie-plugins"
+
+#: includes/Category.php:96
+msgid "Not linked to the Media Library"
+msgstr "Niet gekoppeld aan de Mediabibliotheek"
+
+#: includes/Category.php:97
+msgid "Copies of media and backups of optimization plugins. Check before you delete."
+msgstr "Kopieën van media en back-ups van optimalisatieplugins. Controleer voor je verwijdert."
+
+#: includes/Category.php:98
+msgid "Configuration and plugin data, never deletable"
+msgstr "Configuratie en plugindata, nooit verwijderbaar"
+
 #. translators: 1: number of files, 2: size like 34 MB
-#: includes/DeleteQueue.php:212
+#: includes/DeleteQueue.php:218
+#, php-format
 msgid "%1$s file, %2$s"
 msgid_plural "%1$s files, %2$s"
 msgstr[0] "%1$s bestand, %2$s"
 msgstr[1] "%1$s bestanden, %2$s"
 
-#: includes/DeleteQueue.php:506
+#. translators: %s: number of files left
+#: includes/DeleteQueue.php:357
+#, php-format
+msgid "Stopped repeatedly; %s file left."
+msgid_plural "Stopped repeatedly; %s files left."
+msgstr[0] "Herhaaldelijk gestopt; %s bestand over."
+msgstr[1] "Herhaaldelijk gestopt; %s bestanden over."
+
+#: includes/DeleteQueue.php:467
+msgid "Nothing could be processed."
+msgstr "Er kon niets worden verwerkt."
+
+#: includes/DeleteQueue.php:512
 msgid "Waiting for index to finish"
 msgstr "Wacht tot het indexeren klaar is"
 
@@ -659,177 +921,50 @@ msgid "Protected file."
 msgstr "Beschermd bestand."
 
 #: includes/Deleter.php:122
+msgid "File belongs to another site of the network."
+msgstr "Bestand hoort bij een andere site van het netwerk."
+
+#: includes/Deleter.php:126
 msgid "Not part of the latest complete index."
 msgstr "Niet opgenomen in de laatste volledige index."
 
-#: includes/Deleter.php:127
+#: includes/Deleter.php:131
 msgid "File is in use."
 msgstr "Bestand is in gebruik."
 
-#: includes/Deleter.php:131
+#: includes/Deleter.php:135
 msgid "Usage unknown."
 msgstr "Gebruik onbekend."
 
-#: includes/Deleter.php:137
+#: includes/Deleter.php:141
 msgid "Used since last index."
 msgstr "Gebruikt sinds de laatste index."
 
-#: includes/Deleter.php:148
+#: includes/Deleter.php:152
 msgid "File no longer exists on disk, index entry removed."
 msgstr "Het bestand staat niet meer op de schijf. De regel is uit de index gehaald."
 
-#: includes/Deleter.php:154
+#: includes/Deleter.php:158
 msgid "Outside the uploads folder or not a regular file."
 msgstr "Staat buiten de uploadmap of is geen gewoon bestand."
 
-#: includes/Deleter.php:198
+#: includes/Deleter.php:202
 msgid "File is the main file of an attachment."
 msgstr "Dit is het hoofdbestand van een bijlage."
 
-#: includes/Deleter.php:202
+#: includes/Deleter.php:206
 msgid "Could not delete the file (permissions?)."
 msgstr "Het bestand verwijderen lukt niet. Misschien ontbreken er rechten?"
 
 #. translators: %s: shared file path
-#: includes/Deleter.php:227
+#: includes/Deleter.php:231
+#, php-format
 msgid "File is shared with another attachment (%s)."
 msgstr "Het bestand wordt ook gebruikt door een andere bijlage (%s)."
 
-#: includes/Deleter.php:239
+#: includes/Deleter.php:243
 msgid "WordPress could not delete the attachment."
 msgstr "WordPress kon de bijlage niet verwijderen."
-
-#: includes/Plugin.php:53
-msgid "Label Vier Media Usage does not support multisite installations and is disabled, because files of other sites would be reported as unused."
-msgstr "Label Vier Mediagebruik werkt niet op multisite en staat uit. Bestanden van andere sites zouden anders als ongebruikt worden gemeld."
-
-#. translators: %s: phase name
-#: includes/Scheduler.php:256
-msgid "The index stopped during the phase \"%s\" and kept failing."
-msgstr "De index stopte tijdens de stap \"%s\" en bleef falen."
-
-#. translators: 1: table name, 2: kind of table, 3: database error
-#: includes/Usage/RefScanner.php:228
-msgid "Reference scan failed on table %1$s (%2$s): %3$s"
-msgstr "Zoeken naar verwijzingen mislukte in tabel %1$s (%2$s): %3$s"
-
-#. translators: 1: reference value, 2: type, 3: database error
-#: includes/Usage/RefScanner.php:420
-msgid "Could not store reference \"%1$s\" (%2$s): %3$s"
-msgstr "Verwijzing \"%1$s\" (%2$s) opslaan lukt niet: %3$s"
-
-#. translators: %d: post ID
-#: includes/Usage/UsageLookup.php:46
-msgid "Post #%d"
-msgstr "Bericht #%d"
-
-#. translators: %d: term ID
-#: includes/Usage/UsageLookup.php:61
-msgid "Term #%d"
-msgstr "Term #%d"
-
-#. translators: 1: term name, 2: taxonomy
-#: includes/Usage/UsageLookup.php:65
-msgid "Term: %1$s (%2$s)"
-msgstr "Term: %1$s (%2$s)"
-
-#. translators: %s: user name
-#: includes/Usage/UsageLookup.php:73
-msgid "User: %s"
-msgstr "Gebruiker: %s"
-
-#. translators: %d: user ID
-#: includes/Usage/UsageLookup.php:73
-msgid "User #%d"
-msgstr "Gebruiker #%d"
-
-#. translators: %d: comment ID
-#: includes/Usage/UsageLookup.php:81
-msgid "Comment #%d"
-msgstr "Reactie #%d"
-
-#. translators: %s: option name
-#: includes/Usage/UsageLookup.php:86
-msgid "Option: %s"
-msgstr "Optie: %s"
-
-#. translators: 1: theme, 2: file
-#: includes/Usage/UsageLookup.php:89
-msgid "Theme file: %1$s/%2$s"
-msgstr "Themabestand: %1$s/%2$s"
-
-#. translators: 1: table name, 2: row ID
-#: includes/Usage/UsageLookup.php:93
-msgid "Table %1$s #%2$s"
-msgstr "Tabel %1$s #%2$s"
-
-#: includes/Usage/UsageResolver.php:263
-msgid "Resolving usage failed: "
-msgstr "Gebruik bepalen mislukte: "
-
-#. translators: %s: number of items
-#: includes/Admin/FilesListTable.php:82
-msgid "%s item"
-msgid_plural "%s items"
-msgstr[0] "%s item"
-msgstr[1] "%s items"
-
-#: includes/Admin/FilesListTable.php:74
-#: includes/Admin/Page.php:732
-msgid "Originals"
-msgstr "Originelen"
-
-#. translators: 1: number of items, 2: total size
-#: includes/Admin/FilesListTable.php:87
-msgid "(%1$s - %2$s)"
-msgstr "(%1$s - %2$s)"
-
-#: includes/Admin/FilesListTable.php:71
-#: includes/Admin/FilesListTable.php:255
-#: includes/Admin/Page.php:737
-msgid "Protected"
-msgstr "Beschermd"
-
-#: includes/Admin/FilesListTable.php:73
-msgid "To check"
-msgstr "Te controleren"
-
-#: includes/Admin/FilesListTable.php:186
-msgid "This file is protected and is never deleted."
-msgstr "Dit bestand is beschermd en wordt nooit verwijderd."
-
-#: includes/Admin/FilesListTable.php:263
-msgid "PHP or script file in uploads. This can be a sign of a hacked site. Deleting it can also break something that relies on it."
-msgstr "PHP- of scriptbestand in uploads. Dit kan een teken zijn van een gehackte site. Verwijderen kan ook iets breken dat ervan afhangt."
-
-#: includes/Admin/FilesListTable.php:264
-msgid "Check this file"
-msgstr "Controleer dit bestand"
-
-#: includes/Admin/Page.php:71
-msgid "About protected files"
-msgstr "Over beschermde bestanden"
-
-#: includes/Admin/Page.php:71
-msgid "Server configuration, hidden files, folder protection (index files) and files in folders outside the year/month structure of WordPress. Files in those folders belong to plugins. Clean them up through the plugin itself. They are listed with their size but can never be selected or deleted here."
-msgstr "Serverconfiguratie, verborgen bestanden, mapbeveiliging (index-bestanden) en bestanden in mappen buiten de jaar/maand-structuur van WordPress. Bestanden in die mappen horen bij plugins. Ruim ze op via de plugin zelf. Ze staan hier met hun grootte, maar je kunt ze hier niet selecteren of verwijderen."
-
-#: includes/Admin/Page.php:73
-msgid "About files to check"
-msgstr "Over te controleren bestanden"
-
-#: includes/Admin/Page.php:73
-msgid "PHP and script files do not belong in uploads. That can be a sign of a hacked site. Check where they come from before you delete them: deleting can also break something that relies on them."
-msgstr "PHP- en scriptbestanden horen niet in uploads. Dat kan een teken zijn van een gehackte site. Controleer waar ze vandaan komen voordat je ze verwijdert: verwijderen kan ook iets breken dat ervan afhangt."
-
-#. translators: %s: number of files
-#: includes/Admin/Page.php:163
-msgid "%s of the selected files are PHP or script files. Deleting them can break something on the site. Continue?"
-msgstr "%s van de geselecteerde bestanden zijn PHP- of scriptbestanden. Verwijderen kan iets op de site breken. Doorgaan?"
-
-#: includes/Admin/Page.php:164
-msgid "1 of the selected files is a PHP or script file. Deleting it can break something on the site. Continue?"
-msgstr "1 van de geselecteerde bestanden is een PHP- of scriptbestand. Verwijderen kan iets op de site breken. Doorgaan?"
 
 #: includes/FileRules.php:195
 msgid "Server configuration"
@@ -847,114 +982,6 @@ msgstr "Verborgen bestand"
 msgid "Plugin data"
 msgstr "Plugindata"
 
-#: includes/Admin/Page.php:731
-msgid "Media items"
-msgstr "Media-items"
-
-#: includes/Admin/Page.php:731
-msgid "The file your site shows, one per item in the Media Library"
-msgstr "Het bestand dat je site toont, één per item in de Mediabibliotheek"
-
-#: includes/Admin/Page.php:733
-msgid "Thumbnails and other sizes"
-msgstr "Thumbnails en andere maten"
-
-#: includes/Admin/Page.php:734
-msgid "Copies made by optimizer plugins"
-msgstr "Kopieën van optimalisatie-plugins"
-
-#: includes/Admin/Page.php:735
-msgid "Loose files"
-msgstr "Losse bestanden"
-
-#: includes/Admin/Page.php:735
-msgid "Not linked to the Media Library"
-msgstr "Niet gekoppeld aan de Mediabibliotheek"
-
-#: includes/Admin/Page.php:737
-msgid "Configuration and plugin data, never deletable"
-msgstr "Configuratie en plugindata, nooit verwijderbaar"
-
-#: includes/Admin/Page.php:748
-msgid "None"
-msgstr "Geen"
-
-#. translators: 1: number of files, 2: total size
-#: includes/Admin/Page.php:769
-msgid "Files in uploads: %1$s - %2$s"
-msgstr "Bestanden in uploads: %1$s · %2$s"
-
-#: includes/Admin/Page.php:770
-#: includes/Admin/Page.php:776
-msgid "%s file"
-msgid_plural "%s files"
-msgstr[0] "%s bestand"
-msgstr[1] "%s bestanden"
-
-#. translators: 1: number of files, 2: total size
-#: includes/Admin/Page.php:775
-msgid "Of which unused: %1$s - %2$s"
-msgstr "Waarvan ongebruikt: %1$s · %2$s"
-
-#. translators: %s: number of files
-#: includes/Admin/Page.php:785
-msgid "%s PHP or script file in uploads."
-msgid_plural "%s PHP or script files in uploads."
-msgstr[0] "%s PHP- of scriptbestand in uploads."
-msgstr[1] "%s PHP- of scriptbestanden in uploads."
-
-#: includes/Admin/Page.php:788
-msgid "Check them."
-msgstr "Controleer ze."
-
-#: includes/Admin/Page.php:792
-msgid "Files in uploads per category"
-msgstr "Bestanden in uploads per categorie"
-
-#: includes/Admin/Page.php:793
-msgid "Category"
-msgstr "Categorie"
-
-#: includes/Admin/Page.php:793
-#: includes/Admin/Page.php:805
-#: includes/Admin/Page.php:827
-msgid "Total"
-msgstr "Totaal"
-
-#: includes/Admin/Page.php:807
-msgid "Not applicable: protected files are never deleted"
-msgstr "Niet van toepassing: beschermde bestanden worden nooit verwijderd"
-
-#: includes/Admin/Page.php:732
-msgid "Original upload next to the -scaled file, not visible in the Media Library"
-msgstr "Originele upload naast het -scaled bestand, niet zichtbaar in de Mediabibliotheek"
-
-#: includes/Admin/FilesListTable.php:72
-#: includes/Admin/Page.php:736
-msgid "Backups and copies"
-msgstr "Back-ups en kopieën"
-
-#: includes/Admin/Page.php:72
-msgid "About backups and copies"
-msgstr "Over back-ups en kopieën"
-
-#: includes/Admin/Page.php:72
-msgid "Copies of media in folders outside the year/month structure (for example a nested uploads/uploads folder after a migration, or sites/2 left over from a multisite) and backups made by optimization plugins (ShortPixel). Usually they take up a lot of space and nothing uses them anymore, but old links can still point to them and optimizer backups are the only way to restore originals. Check that you no longer need them before you delete. Unused files can be deleted after an extra confirmation."
-msgstr "Kopieën van media in mappen buiten de jaar/maand-structuur (bijvoorbeeld een geneste uploads/uploads-map na een migratie, of sites/2 uit een multisite) en back-ups van optimalisatieplugins (ShortPixel). Ze nemen vaak veel ruimte in en worden meestal niet meer gebruikt, maar oude links kunnen er nog naar wijzen en back-ups van optimalisatieplugins zijn de enige manier om originelen terug te zetten. Controleer voor je verwijdert of je ze echt niet meer nodig hebt. Ongebruikte bestanden kun je na een extra bevestiging verwijderen."
-
-#. translators: %s: number of files
-#: includes/Admin/Page.php:166
-msgid "%s of the selected files are copies or backups. Check that you really no longer need them."
-msgstr "%s van de geselecteerde bestanden zijn kopieën of back-ups. Controleer of je ze echt niet meer nodig hebt."
-
-#: includes/Admin/Page.php:167
-msgid "1 of the selected files is a copy or backup. Check that you really no longer need it."
-msgstr "1 van de geselecteerde bestanden is een kopie of back-up. Controleer of je het echt niet meer nodig hebt."
-
-#: includes/Admin/Page.php:736
-msgid "Copies of media and backups of optimization plugins. Check before you delete."
-msgstr "Kopieën van media en back-ups van optimalisatieplugins. Controleer voor je verwijdert."
-
 #: includes/FileRules.php:207
 msgid "Back-up"
 msgstr "Back-up"
@@ -971,46 +998,111 @@ msgstr "Back-up van een optimalisatieplugin. Controleer of je geen originelen me
 msgid "Copy of a media file in a folder outside the year/month structure, for example after a migration. Check that nothing still uses it before you delete it."
 msgstr "Kopie van een mediabestand in een map buiten de jaar/maand-structuur, bijvoorbeeld na een migratie. Controleer of niets het nog gebruikt voordat je het verwijdert."
 
-#: includes/Admin/Page.php:622
-msgid "Resume now"
-msgstr "Nu hervatten"
+#: includes/Plugin.php:60
+msgid "Label Vier Media Usage is switched off on this network."
+msgstr "Label Vier Media Usage staat uit op dit netwerk."
 
-#. translators: %s: number of files left
-#: includes/DeleteQueue.php:351
-msgid "Stopped repeatedly; %s file left."
-msgid_plural "Stopped repeatedly; %s files left."
-msgstr[0] "Herhaaldelijk gestopt; %s bestand over."
-msgstr[1] "Herhaaldelijk gestopt; %s bestanden over."
+#. translators: %s: phase name
+#: includes/Scheduler.php:265
+#, php-format
+msgid "The index stopped during the phase \"%s\" and kept failing."
+msgstr "De index stopte tijdens de stap \"%s\" en bleef falen."
 
-#: includes/DeleteQueue.php:461
-msgid "Nothing could be processed."
-msgstr "Er kon niets worden verwerkt."
+#. translators: 1: table name, 2: kind of table, 3: database error
+#: includes/Usage/RefScanner.php:246
+#, php-format
+msgid "Reference scan failed on table %1$s (%2$s): %3$s"
+msgstr "Zoeken naar verwijzingen mislukte in tabel %1$s (%2$s): %3$s"
 
-#. translators: 1: files and size, 2: relative time, 3: user name
-#: includes/Admin/Page.php:606
-msgid "Queued — starts when the job before it is done: delete %1$s — queued %2$s ago by %3$s"
-msgstr "In de wachtrij — start als de taak hiervoor klaar is: %1$s verwijderen. %3$s heeft dit %2$s geleden in de wachtrij gezet"
+#. translators: 1: reference value, 2: type, 3: database error
+#: includes/Usage/RefScanner.php:441
+#, php-format
+msgid "Could not store reference \"%1$s\" (%2$s): %3$s"
+msgstr "Verwijzing \"%1$s\" (%2$s) opslaan lukt niet: %3$s"
 
-#. translators: 1: files and size, 2: files done, 3: total files
-#: includes/Admin/Page.php:621
-msgid "Stalled — will resume automatically within a few minutes: deleting %1$s, %2$s of %3$s done"
-msgstr "Gestopt — wordt binnen een paar minuten automatisch hervat: %1$s verwijderen, %2$s van %3$s klaar"
+#. translators: %d: post ID
+#: includes/Usage/UsageLookup.php:46
+#, php-format
+msgid "Post #%d"
+msgstr "Bericht #%d"
 
-msgid "Media"
-msgstr "Media"
+#. translators: %d: term ID
+#: includes/Usage/UsageLookup.php:61
+#, php-format
+msgid "Term #%d"
+msgstr "Term #%d"
 
-msgid "Database"
-msgstr "Database"
+#. translators: 1: term name, 2: taxonomy
+#: includes/Usage/UsageLookup.php:65
+#, php-format
+msgid "Term: %1$s (%2$s)"
+msgstr "Term: %1$s (%2$s)"
 
-msgid "Plugins and system"
-msgstr "Plugins en systeem"
+#. translators: %s: user name
+#: includes/Usage/UsageLookup.php:73
+#, php-format
+msgid "User: %s"
+msgstr "Gebruiker: %s"
 
-msgid "Size of the site: %s"
-msgstr "Grootte van de site: %s"
+#. translators: %s: user name
+#: includes/Usage/UsageLookup.php:73
+#, php-format
+msgid "User #%d"
+msgstr "Gebruiker #%d"
 
-msgid "The size of the site is being measured."
-msgstr "We meten de grootte van de site. Kom straks even terug voor het resultaat."
+#. translators: %d: comment ID
+#: includes/Usage/UsageLookup.php:81
+#, php-format
+msgid "Comment #%d"
+msgstr "Reactie #%d"
 
-#. translators: %s: relative time, like "2 hours"
-msgid "Measured %s ago."
-msgstr "%s geleden gemeten."
+#. translators: %s: option name
+#: includes/Usage/UsageLookup.php:86
+#, php-format
+msgid "Option: %s"
+msgstr "Optie: %s"
+
+#. translators: 1: theme, 2: file
+#: includes/Usage/UsageLookup.php:89
+#, php-format
+msgid "Theme file: %1$s/%2$s"
+msgstr "Themabestand: %1$s/%2$s"
+
+#. translators: 1: table name, 2: row ID
+#: includes/Usage/UsageLookup.php:93
+#, php-format
+msgid "Table %1$s #%2$s"
+msgstr "Tabel %1$s #%2$s"
+
+#: includes/Usage/UsageResolver.php:263
+msgid "Resolving usage failed: "
+msgstr "Gebruik bepalen mislukte: "
+
+#~ msgid "Label Vier Media Usage does not support multisite installations and is disabled, because files of other sites would be reported as unused."
+#~ msgstr "Label Vier Mediagebruik werkt niet op multisite en staat uit. Bestanden van andere sites zouden anders als ongebruikt worden gemeld."
+
+#~ msgid "To check"
+#~ msgstr "Te controleren"
+
+#~ msgid "About protected files"
+#~ msgstr "Over beschermde bestanden"
+
+#~ msgid "Server configuration, hidden files, folder protection (index files) and files in folders outside the year/month structure of WordPress. Files in those folders belong to plugins. Clean them up through the plugin itself. They are listed with their size but can never be selected or deleted here."
+#~ msgstr "Serverconfiguratie, verborgen bestanden, mapbeveiliging (index-bestanden) en bestanden in mappen buiten de jaar/maand-structuur van WordPress. Bestanden in die mappen horen bij plugins. Ruim ze op via de plugin zelf. Ze staan hier met hun grootte, maar je kunt ze hier niet selecteren of verwijderen."
+
+#~ msgid "About files to check"
+#~ msgstr "Over te controleren bestanden"
+
+#~ msgid "PHP and script files do not belong in uploads. That can be a sign of a hacked site. Check where they come from before you delete them: deleting can also break something that relies on them."
+#~ msgstr "PHP- en scriptbestanden horen niet in uploads. Dat kan een teken zijn van een gehackte site. Controleer waar ze vandaan komen voordat je ze verwijdert: verwijderen kan ook iets breken dat ervan afhangt."
+
+#~ msgid "%s PHP or script file in uploads."
+#~ msgid_plural "%s PHP or script files in uploads."
+#~ msgstr[0] "%s PHP- of scriptbestand in uploads."
+#~ msgstr[1] "%s PHP- of scriptbestanden in uploads."
+
+#~ msgid "Check them."
+#~ msgstr "Controleer ze."
+
+#~ msgid "Not applicable: protected files are never deleted"
+#~ msgstr "Niet van toepassing: beschermde bestanden worden nooit verwijderd"

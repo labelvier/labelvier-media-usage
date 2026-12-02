@@ -48,8 +48,8 @@ overview per category with the size you can reclaim, and a safe way to bulk dele
 
 - PHP 8.1 or higher
 - WordPress 6.4 or higher
-- A single site installation. Multisite is not supported (files of other sites would be
-  reported as unused), the plugin disables itself and shows a notice.
+- A single site or a multisite network (subdirectory, subdomain or mapped domains), see
+  [Multisite](#multisite).
 
 ## Installation
 
@@ -112,6 +112,33 @@ as usage.
 
 Not detected: references in plugin code, external sites or newsletters. Check before
 deleting files that might be linked from outside the site.
+
+## Multisite
+
+The plugin can be network activated. Every site indexes its own uploads folder and its own
+tables, so the numbers of a site are only about that site:
+
+- The main site skips `uploads/sites/` (the folders of the other sites) and the global
+  network tables (`wp_blogs`, `wp_sitemeta`, ...). It does scan `wp_users` and `wp_usermeta`.
+- A subsite indexes `uploads/sites/{id}/` and scans its own `wp_{id}_*` tables plus the
+  global `wp_users` and `wp_usermeta` (filter `lvmu_scan_network_user_tables`).
+- **Only super admins can delete** files and manage delete jobs. Site admins see the
+  overview of their own site without checkboxes, bulk actions or delete links; delete
+  requests from them get a 403. Change this with the `lvmu_delete_capability` filter.
+- The nightly runs are spread over 03:00–06:00 so the sites of a network do not all
+  index at the same time (`lvmu_nightly_offset`).
+- **Network Admin → Sites → Media Usage** shows every site with its size, media, unused
+  media and last index, plus the folders in `uploads/sites/` of sites that no longer exist.
+  The plugin never deletes those folders; remove them yourself after checking.
+- Size of the site: plugins and the 300 MB for core and themes are shared and only count
+  for the main site; a subsite shows media and database (`"shared": true` in
+  `wp lvmu size --format=json`). The totals of all sites add up to the installation.
+- Deleting a site drops its plugin and Action Scheduler tables. Network deactivation and
+  uninstall clean up every site.
+
+Not detected: a subsite that links to a file of another site (or of the main site). That
+file can show up as unused on its own site. Plugins that share one media library over the
+network are not supported.
 
 ## Protected and suspicious files
 
@@ -186,7 +213,12 @@ wp lvmu status
 wp lvmu summary
 wp lvmu list --orphaned --usage_status=unused --limit=50
 wp lvmu size                  # uploads + database + plugins + 300 MB for core and themes
+wp lvmu index --network       # multisite: every site, each in its own WP-CLI process
+wp lvmu summary --url=example.com/sub/   # one site of a network
 ```
+
+`index`, `status`, `summary` and `size` take `--network`. With `--format=json` the result
+is one line with one object keyed by site url; the sites add up to the size of the installation.
 
 `wp lvmu summary --format=json` prints the full summary including the reclaimable size.
 
@@ -205,6 +237,11 @@ dashboard uses this to show storage usage per site.
 | `lvmu_ref_scan_skip_tables` | filter | Regex list of tables the usage scan skips. |
 | `lvmu_site_size_base_allowance` | filter | Bytes added to the measured size for core and themes in `wp lvmu size` (default 300 MB). |
 | `lvmu_ref_scan_error_tolerant_tables` | filter | Regex list of tables for which unreadable rows do not fail the scan. |
+| `lvmu_multisite_enabled` | filter | Return `false` to switch the plugin off on a network (default `true`). |
+| `lvmu_delete_capability` | filter | Capability needed to delete files. Default `manage_network_options` on multisite, `manage_options` on a single site. |
+| `lvmu_excluded_upload_dirs` | filter | Uploads-relative folders that are not indexed. Default `['sites']` on the main site of a network. |
+| `lvmu_scan_network_user_tables` | filter | Return `false` to stop subsites from scanning the global users and usermeta tables. |
+| `lvmu_nightly_offset` | filter | Minutes after 03:00 the nightly index of a site starts (spread over the network by default). |
 | `lvmu_deleted_files` | action | Fires after a delete run with the result (deleted, freed, skipped). |
 
 Example:
@@ -231,6 +268,13 @@ In the starterkit root:
   `.github` folder, composer files and dotfiles are left out of the zip.
 - `npm run i18n` and `npm run i18n:check` maintain the translations, see below.
 - Test data: `bin/seed-media-usage.sh`, expected results in `test/fixtures/EXPECTED.md`.
+
+Multisite tests, from this folder (Docker, http://localhost:8099):
+
+```bash
+tests/multisite/setup.sh            # network with 3 sites, seeded, indexed and checked with WP-CLI
+cd tests/e2e && npm install && npx playwright install chromium && npx playwright test
+```
 
 ### Releasing
 

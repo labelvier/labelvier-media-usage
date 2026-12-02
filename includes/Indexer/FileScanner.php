@@ -3,10 +3,12 @@
 namespace LabelvierMediaUsage\Indexer;
 
 use LabelvierMediaUsage\FileRepository;
+use LabelvierMediaUsage\Network;
 use LabelvierMediaUsage\ScanState;
 
 /**
  * Phase 1: walks the uploads folder and upserts one row per file.
+ * Folders of other sites of a network (`sites/` on the main site) are skipped.
  *
  * The cursor is a queue of relative directories in option lvmu_scan_dirs.
  */
@@ -45,7 +47,9 @@ class FileScanner implements PhaseInterface {
 					continue;
 				}
 				if (is_dir($entry_absolute)) {
-					$queue[] = $entry_relative;
+					if (!Network::is_excluded($entry_relative)) {
+						$queue[] = $entry_relative;
+					}
 					continue;
 				}
 				$size = @filesize($entry_absolute);

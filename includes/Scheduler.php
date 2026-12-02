@@ -31,15 +31,23 @@ class Scheduler {
 	];
 
 	/**
-	 * Multisite is not supported: uploads/sites/N is indexed but the other sites' tables
-	 * are not scanned, so all subsite files would show up as unused orphans.
+	 * Every site of a network indexes its own uploads and tables (see Network). The filter
+	 * lvmu_multisite_enabled switches the plugin off on a network as an emergency brake.
 	 */
 	public static function is_supported(): bool {
-		return !is_multisite();
+		if (!is_multisite()) {
+			return true;
+		}
+		/**
+		 * Filters whether the plugin runs on a multisite network.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		return (bool) apply_filters('lvmu_multisite_enabled', true);
 	}
 
 	public static function unsupported_message(): string {
-		return 'Label Vier Media Usage does not support multisite installations.';
+		return 'Label Vier Media Usage is switched off on this network (filter lvmu_multisite_enabled).';
 	}
 
 	public static function register(): void {
@@ -70,7 +78,8 @@ class Scheduler {
 			return;
 		}
 
-		$next = new \DateTimeImmutable('today 03:00', wp_timezone());
+		// On a network the sites start one after another, see Network::nightly_offset().
+		$next = (new \DateTimeImmutable('today 03:00', wp_timezone()))->modify('+' . Network::nightly_offset() . ' minutes');
 		if ($next->getTimestamp() <= time()) {
 			$next = $next->modify('+1 day');
 		}
