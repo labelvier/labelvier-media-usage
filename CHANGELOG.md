@@ -4,6 +4,29 @@ All notable changes to this plugin are documented in this file. The format is ba
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the plugin uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Multisite support. The plugin can be network activated; every site indexes its own
+  uploads folder and tables. The main site skips `uploads/sites/` and the global network
+  tables, a subsite reads paths relative to `uploads/sites/{id}/` and also scans the global
+  users and usermeta tables.
+- On a network only super admins can delete files and manage delete jobs; site admins get a
+  read-only overview (filter `lvmu_delete_capability`).
+- Network Admin → Sites → Media Usage: size, media, unused media and last index per site,
+  plus the folders in `uploads/sites/` of deleted sites.
+- `--network` for `wp lvmu index`, `status`, `summary` and `size`.
+- Filters `lvmu_multisite_enabled`, `lvmu_excluded_upload_dirs`,
+  `lvmu_scan_network_user_tables` and `lvmu_nightly_offset`.
+- Local multisite test network (`tests/multisite/setup.sh`) and Playwright tests (`tests/e2e`).
+
+### Changed
+- Nightly runs of a network are spread over 03:00–06:00 (single sites still start at 03:00).
+- `wp lvmu size --format=json` has a `shared` key. On a subsite plugins and the core/theme
+  allowance are 0: they count for the main site.
+- Deleting a site drops its plugin and Action Scheduler tables; network deactivation and
+  uninstall clean up every site.
+
 ## [1.0.0] - 2026-11-02
 
 ### Added

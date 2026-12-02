@@ -159,11 +159,17 @@ class DeleteQueue {
 
 	/**
 	 * @param int[] $file_ids Row ids from lvmu_files.
-	 * @return int Job id.
+	 * @return int Job id, 0 when the user may not delete or nothing is left to schedule.
 	 */
 	public static function schedule(array $file_ids, bool $allow_used, int $user_id): int {
 		global $wpdb;
+		if (!Network::can_delete($user_id)) {
+			return 0;
+		}
 		$file_ids = array_values(array_unique(array_filter(array_map('intval', $file_ids))));
+		if (!$file_ids) {
+			return 0;
+		}
 
 		$size  = 0;
 		$table = Schema::files_table();

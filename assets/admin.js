@@ -72,7 +72,17 @@
 	}
 	if ((box && cfg.running) || cfg.jobs) { setTimeout(poll, 1500); }
 
+	// Land on the list after filtering, sorting or paging (WP_List_Table links carry no hash).
+	(function () {
+		var target = document.getElementById('lvmu-files');
+		if (!target || window.location.hash) { return; }
+		if (!/[?&](file_type|file_role|usage_status|special|min_size|orphaned|s|orderby|order|paged)=/.test(window.location.search)) { return; }
+		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+	})();
+
 	/* ---------- list table ---------- */
+	// No bulk form for users who cannot delete (site admins on a network).
 	var form = document.getElementById('lvmu-bulk-form');
 	if (!form) { return; }
 	var selectAll = document.getElementById('lvmu-select-all');
@@ -190,15 +200,6 @@
 		if (copies > 0) { msg += '\n\n' + plural(i18n.confirmCopyOne, fmt(i18n.confirmCopy, copies), copies); }
 		if (!window.confirm(msg)) { e.preventDefault(); }
 	});
-
-	// Land on the list after filtering, sorting or paging (WP_List_Table links carry no hash).
-	(function () {
-		var target = document.getElementById('lvmu-files');
-		if (!target || window.location.hash) { return; }
-		if (!/[?&](file_type|file_role|usage_status|special|min_size|orphaned|s|orderby|order|paged)=/.test(window.location.search)) { return; }
-		var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-	})();
 
 	document.querySelectorAll('.lvmu-confirm').forEach(function (a) {
 		a.addEventListener('click', function (e) {

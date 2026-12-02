@@ -118,6 +118,10 @@ class Deleter {
 			$this->skip($result, $row, __('Protected file.', 'labelvier-media-usage'));
 			return;
 		}
+		if (Network::is_excluded((string) $row->path)) {
+			$this->skip($result, $row, __('File belongs to another site of the network.', 'labelvier-media-usage'));
+			return;
+		}
 		if ((int) $row->scan_id !== $this->scan_id) {
 			$this->skip($result, $row, __('Not part of the latest complete index.', 'labelvier-media-usage'));
 			return;

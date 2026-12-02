@@ -2,6 +2,7 @@
 
 namespace LabelvierMediaUsage;
 
+use LabelvierMediaUsage\Admin\NetworkPage;
 use LabelvierMediaUsage\Admin\Page;
 
 /**
@@ -19,22 +20,26 @@ class Plugin {
 		add_action('init', static function () {
 			load_plugin_textdomain('labelvier-media-usage', false, dirname(plugin_basename(LVMU_FILE)) . '/languages');
 		});
-		Schema::maybe_install();
 		Updater::register();
-		if (is_multisite()) {
+		if (!Scheduler::is_supported()) {
+			// Switched off on a network through the lvmu_multisite_enabled filter.
 			add_action('admin_notices', [self::class, 'multisite_notice']);
 			add_action('network_admin_notices', [self::class, 'multisite_notice']);
 		} else {
-			if (class_exists(Scheduler::class)) {
-				Scheduler::register();
-			}
-			if (class_exists(DeleteQueue::class)) {
-				DeleteQueue::register();
-			}
+			// Per site: on a network every site gets its own tables on its first request.
+			Schema::maybe_install();
+			Scheduler::register();
+			DeleteQueue::register();
 			SiteSize::register();
 
-			if (is_admin() && class_exists(Page::class)) {
+			if (is_admin()) {
 				Page::register();
+			}
+			if (is_multisite()) {
+				add_filter('wpmu_drop_tables', [Network::class, 'drop_tables'], 10, 2);
+				if (is_network_admin()) {
+					NetworkPage::register();
+				}
 			}
 		}
 
@@ -52,10 +57,15 @@ class Plugin {
 			return;
 		}
 		echo '<div class="notice notice-error"><p>'
-			. esc_html__('Label Vier Media Usage does not support multisite installations and is disabled, because files of other sites would be reported as unused.', 'labelvier-media-usage')
+			. esc_html__('Label Vier Media Usage is switched off on this network.', 'labelvier-media-usage')
 			. '</p></div>';
 	}
 
+	/**
+	 * On a network activation only sets up the current site. The other sites create their
+	 * tables on their next request (Schema::maybe_install) and schedule their nightly index
+	 * then (Scheduler::ensure_nightly), so a large network is not set up in one request.
+	 */
 	public static function activate(): void {
 		Schema::install();
 		// Action Scheduler may not be initialised yet on activation, the nightly
@@ -63,10 +73,24 @@ class Plugin {
 		update_option('lvmu_needs_schedule', 1, false);
 	}
 
-	public static function deactivate(): void {
-		if (function_exists('as_unschedule_all_actions') && class_exists(Scheduler::class)) {
-			as_unschedule_all_actions('', [], Scheduler::GROUP);
+	/**
+	 * @param bool $network_wide True when deactivated for the whole network.
+	 */
+	public static function deactivate($network_wide = false): void {
+		$cleanup = static function () {
+			if (function_exists('as_unschedule_all_actions')) {
+				try {
+					as_unschedule_all_actions('', [], Scheduler::GROUP);
+				} catch (\Throwable $e) {
+					// A site of the network that never ran the plugin has no Action Scheduler tables.
+				}
+			}
+			delete_option('lvmu_needs_schedule');
+		};
+		if ($network_wide && is_multisite()) {
+			Network::each_site(static fn() => $cleanup());
+			return;
 		}
-		delete_option('lvmu_needs_schedule');
+		$cleanup();
 	}
 }

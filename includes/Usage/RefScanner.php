@@ -4,6 +4,7 @@ namespace LabelvierMediaUsage\Usage;
 
 use LabelvierMediaUsage\FileRepository;
 use LabelvierMediaUsage\Indexer\PhaseInterface;
+use LabelvierMediaUsage\Network;
 use LabelvierMediaUsage\ScanState;
 use LabelvierMediaUsage\Schema;
 
@@ -181,11 +182,28 @@ class RefScanner implements PhaseInterface {
 	 * Path prefixes after which an uploads-relative path follows.
 	 */
 	public static function markers(): array {
-		$markers = ['uploads/'];
-		$path    = trim((string) wp_parse_url(wp_get_upload_dir()['baseurl'], PHP_URL_PATH), '/');
+		$uploads = wp_get_upload_dir();
+		$path    = trim((string) wp_parse_url($uploads['baseurl'], PHP_URL_PATH), '/');
+		$basedir = wp_normalize_path((string) $uploads['basedir']);
+
+		$markers = [];
+		if (Network::is_multisite() && !is_main_site() && preg_match('#(?:^|/)(uploads/sites/\d+)$#', $path, $m)) {
+			// Subsite: "uploads/" alone would read uploads/sites/2/2024/01/a.jpg as sites/2/2024/...
+			$markers[] = $m[1] . '/';
+		} else {
+			$markers[] = 'uploads/';
+		}
 		if ($path !== '' && basename($path) !== 'uploads') {
 			$markers[] = $path . '/';
 		}
+		// Networks from before WordPress 3.5 (ms-files): wp-content/blogs.dir/2/files/...
+		if (preg_match('#(?:^|/)(blogs\.dir/\d+/files)$#', $basedir, $m)) {
+			$markers[] = $m[1] . '/';
+		}
+
+		$markers = array_values(array_unique($markers));
+		// Longest first: at the same position the regex takes the first alternative that matches.
+		usort($markers, static fn($a, $b) => strlen($b) <=> strlen($a));
 		return $markers;
 	}
 
@@ -332,10 +350,13 @@ class RefScanner implements PhaseInterface {
 			return [];
 		}
 		$files    = [];
+		$excluded = Network::excluded_dirs();
 		$iterator = new \RecursiveIteratorIterator(
 			new \RecursiveCallbackFilterIterator(
 				new \RecursiveDirectoryIterator($base, \FilesystemIterator::SKIP_DOTS),
-				static fn(\SplFileInfo $file) => !$file->isLink() && !self::is_internal(strtolower($file->getFilename()))
+				static fn(\SplFileInfo $file) => !$file->isLink()
+					&& !self::is_internal(strtolower($file->getFilename()))
+					&& !($excluded && $file->isDir() && Network::is_excluded(substr(wp_normalize_path($file->getPathname()), strlen($base) + 1)))
 			)
 		);
 		foreach ($iterator as $file) {
@@ -451,21 +472,26 @@ class RefScanner implements PhaseInterface {
 		global $wpdb;
 		$prefix = $wpdb->prefix;
 		$like   = $wpdb->esc_like($prefix) . '%';
+		$global = self::global_user_tables();
+		// Global user tables of a network live outside the prefix of a subsite.
+		$extra  = $global ? ' OR c.TABLE_NAME IN (' . implode(',', array_fill(0, count($global), '%s')) . ')' : '';
 
 		$columns = $wpdb->get_results($wpdb->prepare(
-			'SELECT c.TABLE_NAME AS t, c.COLUMN_NAME AS c, c.DATA_TYPE AS d
+			"SELECT c.TABLE_NAME AS t, c.COLUMN_NAME AS c, c.DATA_TYPE AS d
 			FROM information_schema.COLUMNS c
 			INNER JOIN information_schema.TABLES tb ON tb.TABLE_SCHEMA = c.TABLE_SCHEMA AND tb.TABLE_NAME = c.TABLE_NAME
-			WHERE c.TABLE_SCHEMA = DATABASE() AND tb.TABLE_TYPE = %s AND c.TABLE_NAME LIKE %s
-			ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION',
+			WHERE c.TABLE_SCHEMA = DATABASE() AND tb.TABLE_TYPE = %s AND (c.TABLE_NAME LIKE %s{$extra})
+			ORDER BY c.TABLE_NAME, c.ORDINAL_POSITION",
 			'BASE TABLE',
-			$like
+			$like,
+			...$global
 		));
 		$keys = $wpdb->get_results($wpdb->prepare(
 			'SELECT TABLE_NAME AS t, COLUMN_NAME AS c FROM information_schema.KEY_COLUMN_USAGE
-			WHERE TABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME = %s AND TABLE_NAME LIKE %s',
+			WHERE TABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME = %s AND (TABLE_NAME LIKE %s' . str_replace('c.TABLE_NAME', 'TABLE_NAME', $extra) . ')',
 			'PRIMARY',
-			$like
+			$like,
+			...$global
 		));
 
 		$tables = [];
@@ -477,14 +503,19 @@ class RefScanner implements PhaseInterface {
 			$pks[$key->t][] = $key->c;
 		}
 
-		$skip = apply_filters('lvmu_ref_scan_skip_tables', [
+		$skip = [
 			'~^' . preg_quote($prefix, '~') . '(?:lvmu_|actionscheduler_)~',
 			'~^' . preg_quote($prefix, '~') . '\d+_~',
-		]);
+		];
+		if (Network::is_multisite()) {
+			// Network tables (wp_blogs, wp_sitemeta, ...) share the prefix of the main site.
+			$skip[] = '~^(?:' . implode('|', array_map(static fn($t) => preg_quote($t, '~'), Network::network_tables())) . ')$~';
+		}
+		$skip = apply_filters('lvmu_ref_scan_skip_tables', $skip);
 
 		$items = [];
 		foreach ($tables as $table => $cols) {
-			if (!str_starts_with($table, $prefix)) {
+			if (!str_starts_with($table, $prefix) && !in_array($table, $global, true)) {
 				continue;
 			}
 			foreach ($skip as $re) {
@@ -517,13 +548,48 @@ class RefScanner implements PhaseInterface {
 		return $items;
 	}
 
+	/**
+	 * On a subsite: the global users and usermeta tables of the network (profile pictures and
+	 * user fields can point to files of this site). Empty on a single site and the main site,
+	 * where these tables already have the site prefix.
+	 *
+	 * @return string[]
+	 */
+	private static function global_user_tables(): array {
+		global $wpdb;
+		if (!Network::is_multisite() || $wpdb->prefix === $wpdb->base_prefix) {
+			return [];
+		}
+		/**
+		 * Filters whether a subsite also scans the global users and usermeta tables.
+		 *
+		 * @param bool $scan Default true.
+		 */
+		if (!apply_filters('lvmu_scan_network_user_tables', true)) {
+			return [];
+		}
+		return [$wpdb->users, $wpdb->usermeta];
+	}
+
+	/** Table name without the site prefix (or the base prefix for global tables). */
+	private static function short_name(string $table): string {
+		global $wpdb;
+		if (str_starts_with($table, $wpdb->prefix)) {
+			return substr($table, strlen($wpdb->prefix));
+		}
+		if (str_starts_with($table, $wpdb->base_prefix)) {
+			return substr($table, strlen($wpdb->base_prefix));
+		}
+		return $table;
+	}
+
 	private static function q(string $identifier): string {
 		return '`' . str_replace('`', '``', $identifier) . '`';
 	}
 
 	private function table_item(string $table, array $cols, ?string $pk, bool $pk_num): ?array {
 		global $wpdb;
-		$short = substr($table, strlen($wpdb->prefix));
+		$short = self::short_name($table);
 		$text  = array_keys(array_filter($cols, static fn($type) => in_array($type, self::TEXT_TYPES, true)));
 		$tq    = self::q($table);
 
@@ -649,7 +715,8 @@ class RefScanner implements PhaseInterface {
 			'commentmeta' => ['comment_id', 'meta_id', 'commentmeta'],
 		];
 		foreach ($meta as $short => [$parent, $pk, $source_type]) {
-			$table = $wpdb->prefix . $short;
+			// $wpdb->usermeta is the global table on a subsite, the others carry the site prefix.
+			$table = (string) $wpdb->{$short};
 			if (!in_array($table, $tables, true)) {
 				continue;
 			}
